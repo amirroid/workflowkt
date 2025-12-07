@@ -5,3 +5,4 @@ kotlin = "2.2.21"
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+workflowkt = { id = "ir.amirroid.workflowkt" }

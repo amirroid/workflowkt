@@ -1,0 +1,17 @@
+name: "workflowkt"
+description: "Run custom workflow logic using Kotlin plugins"
+
+inputs:
+  module:
+    description: "Path to the Kotlin module or directory that contains the workflow logic"
+    required: true
+  plugin:
+    description: "Fully qualified class name of the plugin that implements the workflow interface"
+    required: true
+
+outputs:
+  state:
+    description: "The final state reported by the workflow runner"
+
+runs:
+  using: "composite"

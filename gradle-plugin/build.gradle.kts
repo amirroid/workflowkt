@@ -1,0 +1,14 @@
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    `kotlin-dsl`
+    `java-gradle-plugin`
+}
+
+gradlePlugin {
+    plugins {
+        create("workflowkt") {
+            id = "ir.amirroid.workflowkt"
+            implementationClass = "ir.amirroid.workflowkt.plugin.WorkflowKtPlugin"
+        }
+    }
+}
