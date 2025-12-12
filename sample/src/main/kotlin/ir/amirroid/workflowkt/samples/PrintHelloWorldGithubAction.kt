@@ -4,6 +4,6 @@ import ir.amirroid.workflowkt.GithubAction
 
 class PrintHelloWorldGithubAction : GithubAction() {
     override fun run() {
-        println("Hello world")
+        println("Hello World!")
     }
 }
