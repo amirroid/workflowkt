@@ -1,7 +1,9 @@
 [versions]
 kotlin = "2.2.21"
+workflowkt = "0.1.0"
 
 [libraries]
+workflowkt-core = { group = "ir.amirroid.workflowkt", name = "core", version.ref = "workflowkt" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

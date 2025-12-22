@@ -1,9 +1,7 @@
 package ir.amirroid.workflowkt
 
-abstract class GithubAction {
-    abstract fun run()
+import ir.amirroid.workflowkt.context.ActionContext
 
-    sealed interface ActionResult {
-
-    }
+interface GithubAction<C : ActionContext> {
+    fun run(context: C): ActionResult
 }
