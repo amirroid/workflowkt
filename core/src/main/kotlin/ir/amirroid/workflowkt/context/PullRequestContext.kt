@@ -7,5 +7,8 @@ data class PullRequestContext(
     val prNumber: Int,
     val sourceBranch: String,
     val targetBranch: String,
-    val isDraft: Boolean
+    val title: String,
+    val body: String?,
+    val merged: Boolean?,
+    val labels: List<String>
 ) : ActionContext
