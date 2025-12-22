@@ -1,5 +1,8 @@
 package ir.amirroid.workflowkt.plugin
 
+import ir.amirroid.workflowkt.GithubAction
+import ir.amirroid.workflowkt.context.ActionContext
+import ir.amirroid.workflowkt.core.CompositeActionContextFactory
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.model.ObjectFactory
@@ -11,6 +14,8 @@ import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.options.Option
 import org.gradle.kotlin.dsl.property
+import java.lang.reflect.InvocationTargetException
+import java.lang.reflect.Method
 import java.net.URLClassLoader
 import javax.inject.Inject
 
@@ -43,6 +48,14 @@ open class WorkflowKtRunTask @Inject constructor(
     @get:Input
     val actions: MapProperty<String, String> =
         objects.mapProperty(String::class.java, String::class.java)
+
+    /**
+     * Factory responsible for creating action contexts for all registered actions.
+     *
+     * Handles mapping input values to corresponding [ActionContext] instances,
+     * including composite actions that may combine multiple individual actions.
+     */
+    private val compositeActionContextFactory = CompositeActionContextFactory()
 
     @TaskAction
     fun run() {
@@ -141,23 +154,13 @@ open class WorkflowKtRunTask @Inject constructor(
      * @throws IllegalArgumentException if the class doesn't extend GithubAction
      */
     private fun validateClassIsGithubAction(clazz: Class<*>, className: String) {
-        val githubActionClassName = WorkflowKtPlugin.GITHUB_ACTION_CLASS
-
-        val githubActionClass =
-            runCatching { clazz.classLoader.loadClass(githubActionClassName) }.getOrNull()
-                ?: throw ClassNotFoundException(
-                    "GithubAction base class not found in classpath. " +
-                            "Ensure 'ir.amirroid.workflowkt.GithubAction' is available in the runtime classpath.",
-                )
-
-        if (!githubActionClass.isAssignableFrom(clazz)) {
+        if (!GithubAction::class.java.isAssignableFrom(clazz)) {
             throw IllegalArgumentException(
                 "Class '$className' must extend GithubAction. " +
                         "Found superclass: ${clazz.superclass?.name ?: "none"}"
             )
         }
     }
-
 
     /**
      * Validates that the class is not abstract or an interface.
@@ -225,7 +228,7 @@ open class WorkflowKtRunTask @Inject constructor(
      */
     private fun castToGithubAction(instance: Any, className: String): Any {
         try {
-            instance.javaClass.getDeclaredMethod("run")
+            instance.javaClass.methods.first { it.name == "run" }
             return instance
         } catch (e: NoSuchMethodException) {
             throw IllegalStateException(
@@ -241,21 +244,63 @@ open class WorkflowKtRunTask @Inject constructor(
      *
      * @param githubAction The GithubAction instance (as raw object due to classloader isolation)
      * @param key The action key (for logging)
+     * @throws IllegalStateException if the action doesn't have a compatible run method
+     * @throws RuntimeException if the action execution fails
      */
     private fun executeGithubAction(githubAction: Any, key: String) {
         logger.lifecycle("Executing action: $key")
 
         try {
-            val runMethod = githubAction.javaClass.getDeclaredMethod("run")
-            runMethod.isAccessible = true
-            runMethod.invoke(githubAction)
+            val context = createFakeActionContext()
+            val runMethod = findRunMethod(githubAction, context, key)
+
+            runMethod.invoke(githubAction, context)
 
             logger.lifecycle("Successfully executed action: $key")
-        } catch (e: java.lang.reflect.InvocationTargetException) {
-            throw RuntimeException(
-                "Action '$key' threw an exception during execution",
-                e.targetException ?: e
-            )
+        } catch (e: InvocationTargetException) {
+            val cause = e.targetException ?: e
+            logger.error("Action '$key' failed with error: ${cause.message}", cause)
+            throw RuntimeException("Action '$key' threw an exception during execution", cause)
+        } catch (e: Exception) {
+            logger.error("Unexpected error executing action '$key': ${e.message}", e)
+            throw e
         }
+    }
+
+    /**
+     * Creates the action context with test values.
+     */
+    private fun createFakeActionContext(): Any {
+        val values = mapOf(
+            "repository" to "amirroid/workflowkt",
+            "actor" to "amirreza",
+            "issueNumber" to 42,
+            "title" to "Sample issue",
+            "body" to "This is a test issue",
+            "labels" to listOf("bug", "urgent"),
+            "event_name" to "issues"
+        )
+
+        return compositeActionContextFactory.fromValues(values)
+    }
+
+    /**
+     * Finds the compatible run method for the given action.
+     *
+     * @param githubAction The action instance
+     * @param context The action context
+     * @param key The action key for error reporting
+     * @return The run method
+     * @throws IllegalStateException if no compatible method is found
+     */
+    private fun findRunMethod(githubAction: Any, context: Any, key: String): Method {
+        return githubAction.javaClass.methods.firstOrNull { method ->
+            method.name == "run" &&
+                    method.parameterCount == 1 &&
+                    method.parameterTypes[0].isAssignableFrom(context.javaClass)
+        } ?: throw IllegalStateException(
+            "The action '$key' does not have a compatible run(context) method. " +
+                    "Available methods: ${githubAction.javaClass.methods.joinToString { it.name }}"
+        )
     }
 }

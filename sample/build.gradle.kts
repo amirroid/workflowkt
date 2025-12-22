@@ -5,7 +5,7 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":core"))
+    implementation(libs.workflowkt.core)
 }
 
 workflowkt {

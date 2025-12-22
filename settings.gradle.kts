@@ -3,6 +3,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 pluginManagement {
     repositories {
         maven("https://en-mirror.ir")
+        mavenLocal()
         gradlePluginPortal()
         mavenCentral()
         google()
@@ -12,6 +13,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         maven("https://en-mirror.ir")
+        mavenLocal()
         mavenCentral()
         google()
     }
