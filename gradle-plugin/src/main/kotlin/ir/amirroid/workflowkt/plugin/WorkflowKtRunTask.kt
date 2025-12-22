@@ -259,10 +259,8 @@ open class WorkflowKtRunTask @Inject constructor(
             logger.lifecycle("Successfully executed action: $key")
         } catch (e: InvocationTargetException) {
             val cause = e.targetException ?: e
-            logger.error("Action '$key' failed with error: ${cause.message}", cause)
             throw RuntimeException("Action '$key' threw an exception during execution", cause)
         } catch (e: Exception) {
-            logger.error("Unexpected error executing action '$key': ${e.message}", e)
             throw e
         }
     }
@@ -297,10 +295,9 @@ open class WorkflowKtRunTask @Inject constructor(
         return githubAction.javaClass.methods.firstOrNull { method ->
             method.name == "run" &&
                     method.parameterCount == 1 &&
-                    method.parameterTypes[0].isAssignableFrom(context.javaClass)
+                    method.parameterTypes[0].canonicalName == context.javaClass.canonicalName
         } ?: throw IllegalStateException(
-            "The action '$key' does not have a compatible run(context) method. " +
-                    "Available methods: ${githubAction.javaClass.methods.joinToString { it.name }}"
+            "The action '$key' does not have a compatible run(context) method."
         )
     }
 }
