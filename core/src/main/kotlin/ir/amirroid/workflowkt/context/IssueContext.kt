@@ -1,11 +1,9 @@
 package ir.amirroid.workflowkt.context
 
+import ir.amirroid.workflowkt.models.Issue
+import ir.amirroid.workflowkt.models.Repository
+
 data class IssueContext(
-    override val repository: String,
-    override val actor: String,
-    override val eventName: String,
-    val issueNumber: Int,
-    val title: String,
-    val body: String?,
-    val labels: List<String>
+    override val repository: Repository,
+    val issue: Issue
 ) : ActionContext

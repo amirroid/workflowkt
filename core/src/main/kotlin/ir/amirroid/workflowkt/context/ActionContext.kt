@@ -1,7 +1,7 @@
 package ir.amirroid.workflowkt.context
 
+import ir.amirroid.workflowkt.models.Repository
+
 sealed interface ActionContext {
-    val repository: String
-    val actor: String
-    val eventName: String
+    val repository: Repository
 }
