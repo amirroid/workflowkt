@@ -1,5 +1,6 @@
 package ir.amirroid.workflowkt.models
 
+import ir.amirroid.workflowkt.models.common.User
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

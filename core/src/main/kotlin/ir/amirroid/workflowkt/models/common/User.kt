@@ -1,4 +1,4 @@
-package ir.amirroid.workflowkt.models
+package ir.amirroid.workflowkt.models.common
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

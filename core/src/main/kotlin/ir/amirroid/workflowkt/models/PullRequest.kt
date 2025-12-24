@@ -1,6 +1,10 @@
 package ir.amirroid.workflowkt.models
 
 
+import ir.amirroid.workflowkt.models.common.Assignee
+import ir.amirroid.workflowkt.models.common.Milestone
+import ir.amirroid.workflowkt.models.common.User
+import ir.amirroid.workflowkt.models.common.UserAssociation
 import ir.amirroid.workflowkt.serializer.SerializedTimestamp
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -8,10 +12,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PullRequest(
     val additions: Int,
-    val assignee: Assignee,
+    val assignee: Assignee?,
     val assignees: List<Assignee>,
     @SerialName("author_association")
-    val authorAssociation: String,
+    val authorAssociation: UserAssociation,
     val base: Base,
     val body: String?,
     @SerialName("changed_files")
@@ -56,7 +60,7 @@ data class PullRequest(
     @SerialName("patch_url")
     val patchUrl: String,
     @SerialName("requested_reviewers")
-    val requestedReviewers: List<RequestedReviewer>,
+    val requestedReviewers: List<User>,
     @SerialName("review_comment_url")
     val reviewCommentUrl: String,
     @SerialName("review_comments")
@@ -72,43 +76,6 @@ data class PullRequest(
     val url: String,
     val user: User
 ) {
-    @Serializable
-    data class Assignee(
-        @SerialName("avatar_url")
-        val avatarUrl: String,
-        @SerialName("events_url")
-        val eventsUrl: String,
-        @SerialName("followers_url")
-        val followersUrl: String,
-        @SerialName("following_url")
-        val followingUrl: String,
-        @SerialName("gists_url")
-        val gistsUrl: String,
-        @SerialName("gravatar_id")
-        val gravatarId: String,
-        @SerialName("html_url")
-        val htmlUrl: String,
-        val id: Int,
-        val login: String,
-        @SerialName("node_id")
-        val nodeId: String,
-        @SerialName("organizations_url")
-        val organizationsUrl: String,
-        @SerialName("received_events_url")
-        val receivedEventsUrl: String,
-        @SerialName("repos_url")
-        val reposUrl: String,
-        @SerialName("site_admin")
-        val siteAdmin: Boolean,
-        @SerialName("starred_url")
-        val starredUrl: String,
-        @SerialName("subscriptions_url")
-        val subscriptionsUrl: String,
-        val type: String,
-        val url: String,
-        @SerialName("user_view_type")
-        val userViewType: String
-    )
 
     @Serializable
     data class Base(
@@ -158,107 +125,4 @@ data class PullRequest(
             val href: String
         )
     }
-
-    @Serializable
-    data class Milestone(
-        @SerialName("closed_at")
-        val closedAt: SerializedTimestamp?,
-        @SerialName("closed_issues")
-        val closedIssues: Int,
-        @SerialName("created_at")
-        val createdAt: String,
-        val creator: Creator,
-        val description: String?,
-        @SerialName("html_url")
-        val htmlUrl: String,
-        val id: Int,
-        @SerialName("labels_url")
-        val labelsUrl: String,
-        @SerialName("node_id")
-        val nodeId: String,
-        val number: Int,
-        @SerialName("open_issues")
-        val openIssues: Int,
-        val state: String,
-        val title: String,
-        @SerialName("updated_at")
-        val updatedAt: String,
-        val url: String
-    ) {
-        @Serializable
-        data class Creator(
-            @SerialName("avatar_url")
-            val avatarUrl: String,
-            @SerialName("events_url")
-            val eventsUrl: String,
-            @SerialName("followers_url")
-            val followersUrl: String,
-            @SerialName("following_url")
-            val followingUrl: String,
-            @SerialName("gists_url")
-            val gistsUrl: String,
-            @SerialName("gravatar_id")
-            val gravatarId: String,
-            @SerialName("html_url")
-            val htmlUrl: String,
-            val id: Int,
-            val login: String,
-            @SerialName("node_id")
-            val nodeId: String,
-            @SerialName("organizations_url")
-            val organizationsUrl: String,
-            @SerialName("received_events_url")
-            val receivedEventsUrl: String,
-            @SerialName("repos_url")
-            val reposUrl: String,
-            @SerialName("site_admin")
-            val siteAdmin: Boolean,
-            @SerialName("starred_url")
-            val starredUrl: String,
-            @SerialName("subscriptions_url")
-            val subscriptionsUrl: String,
-            val type: String,
-            val url: String,
-            @SerialName("user_view_type")
-            val userViewType: String
-        )
-    }
-
-    @Serializable
-    data class RequestedReviewer(
-        @SerialName("avatar_url")
-        val avatarUrl: String,
-        @SerialName("events_url")
-        val eventsUrl: String,
-        @SerialName("followers_url")
-        val followersUrl: String,
-        @SerialName("following_url")
-        val followingUrl: String,
-        @SerialName("gists_url")
-        val gistsUrl: String,
-        @SerialName("gravatar_id")
-        val gravatarId: String,
-        @SerialName("html_url")
-        val htmlUrl: String,
-        val id: Int,
-        val login: String,
-        @SerialName("node_id")
-        val nodeId: String,
-        @SerialName("organizations_url")
-        val organizationsUrl: String,
-        @SerialName("received_events_url")
-        val receivedEventsUrl: String,
-        @SerialName("repos_url")
-        val reposUrl: String,
-        @SerialName("site_admin")
-        val siteAdmin: Boolean,
-        @SerialName("starred_url")
-        val starredUrl: String,
-        @SerialName("subscriptions_url")
-        val subscriptionsUrl: String,
-        val type: String,
-        val url: String,
-        @SerialName("user_view_type")
-        val userViewType: String
-    )
 }
