@@ -5,7 +5,8 @@ plugins {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.10.0-RC")
+    implementation(libs.kotlinx.serialization.json)
+    testImplementation(kotlin("test"))
 }
 
 tasks.named<Test>("test") {

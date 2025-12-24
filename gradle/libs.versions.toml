@@ -1,9 +1,11 @@
 [versions]
 kotlin = "2.2.21"
 workflowkt = "0.1.0"
+kotlinx-serialization-json = "1.10.0-RC"
 
 [libraries]
 workflowkt-core = { group = "ir.amirroid.workflowkt", name = "core", version.ref = "workflowkt" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

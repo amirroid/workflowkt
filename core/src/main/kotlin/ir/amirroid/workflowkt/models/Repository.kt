@@ -154,6 +154,7 @@ data class Repository(
         val name: String,
         @SerialName("node_id")
         val nodeId: String,
+        @SerialName("spdx_id")
         val spdxId: String?,
         val url: String
     )

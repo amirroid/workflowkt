@@ -1,14 +1,9 @@
 package ir.amirroid.workflowkt.context
 
+import ir.amirroid.workflowkt.models.PullRequest
+import ir.amirroid.workflowkt.models.Repository
+
 data class PullRequestContext(
-    override val repository: String,
-    override val actor: String,
-    override val eventName: String,
-    val prNumber: Int,
-    val sourceBranch: String,
-    val targetBranch: String,
-    val title: String,
-    val body: String?,
-    val merged: Boolean?,
-    val labels: List<String>
+    override val repository: Repository,
+    val pullRequest: PullRequest,
 ) : ActionContext
