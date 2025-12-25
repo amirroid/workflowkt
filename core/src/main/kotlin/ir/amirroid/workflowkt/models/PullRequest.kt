@@ -53,7 +53,7 @@ data class PullRequest(
     val merged: Boolean,
     @SerialName("merged_at")
     val mergedAt: SerializedTimestamp?,
-    val milestone: Milestone,
+    val milestone: Milestone?,
     @SerialName("node_id")
     val nodeId: String,
     val number: Int,
