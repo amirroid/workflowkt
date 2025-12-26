@@ -35,7 +35,7 @@ data class User(
     val starredUrl: String,
     @SerialName("subscriptions_url")
     val subscriptionsUrl: String,
-    val type: String,
+    val type: AccountType,
     val url: String,
     @SerialName("user_view_type")
     val userViewType: String

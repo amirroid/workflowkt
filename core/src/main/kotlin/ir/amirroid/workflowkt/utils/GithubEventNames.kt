@@ -6,4 +6,5 @@ object GithubEventNames {
     const val PULL_REQUEST = "pull_request"
     const val WORKFLOW_DISPATCH = "workflow_dispatch"
     const val PUSH = "push"
+    const val RELEASE = "release"
 }

@@ -6,6 +6,7 @@ object DefaultActionContextMappers {
         ScheduleContextMapper(),
         PullRequestActionMapper(),
         WorkflowDispatchContextMapper(),
-        PushContextMapper()
+        PushContextMapper(),
+        ReleaseContextMapper()
     )
 }

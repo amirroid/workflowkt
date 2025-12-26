@@ -4,9 +4,11 @@ import ir.amirroid.workflowkt.context.ActionContext
 import ir.amirroid.workflowkt.context.IssueContext
 import ir.amirroid.workflowkt.context.PullRequestContext
 import ir.amirroid.workflowkt.context.PushContext
+import ir.amirroid.workflowkt.context.ReleaseContext
 import ir.amirroid.workflowkt.context.ScheduleContext
 import ir.amirroid.workflowkt.context.WorkflowDispatchContext
 import ir.amirroid.workflowkt.core.CompositeActionContextFactory
+import ir.amirroid.workflowkt.models.common.AccountType
 import ir.amirroid.workflowkt.utils.GithubEventNames
 import org.junit.jupiter.api.Test
 import java.time.Instant
@@ -83,7 +85,6 @@ class ContextMapperTest {
         assertCommonRepository(context)
     }
 
-
     @Test
     fun testPushContextMapper() {
         val context = actionContextFactory.fromValues(
@@ -97,6 +98,19 @@ class ContextMapperTest {
             context.headCommit?.author?.email,
             "129018081+amirroid@users.noreply.github.com"
         )
+        assertCommonRepository(context)
+    }
+
+    @Test
+    fun testReleaseContextMapper() {
+        val context = actionContextFactory.fromValues(
+            eventName = GithubEventNames.RELEASE,
+            events = readFile("sample_release_action.json")
+        )
+        assertIs<ReleaseContext>(context)
+        assertEquals(context.release.assets.size, 1)
+        assertEquals(context.release.assets[0].uploader.login, "amirroid")
+        assertEquals(context.release.author.type, AccountType.User)
         assertCommonRepository(context)
     }
 

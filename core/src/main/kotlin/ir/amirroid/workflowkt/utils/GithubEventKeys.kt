@@ -22,4 +22,5 @@ object GithubEventKeys {
     const val DELETED = "deleted"
     const val FORCED = "forced"
     const val BASE_REF = "base_ref"
+    const val RELEASE = "release"
 }
