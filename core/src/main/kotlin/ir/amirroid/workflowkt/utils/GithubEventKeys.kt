@@ -23,4 +23,8 @@ object GithubEventKeys {
     const val FORCED = "forced"
     const val BASE_REF = "base_ref"
     const val RELEASE = "release"
+    const val DESCRIPTION = "description"
+    const val REF_TYPE = "ref_type"
+    const val PUSHER_TYPE = "pusher_type"
+    const val MASTER_BRANCH = "master_branch"
 }

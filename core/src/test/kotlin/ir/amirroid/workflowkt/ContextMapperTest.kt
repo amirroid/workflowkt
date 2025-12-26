@@ -1,6 +1,7 @@
 package ir.amirroid.workflowkt
 
 import ir.amirroid.workflowkt.context.ActionContext
+import ir.amirroid.workflowkt.context.CreateContext
 import ir.amirroid.workflowkt.context.IssueContext
 import ir.amirroid.workflowkt.context.PullRequestContext
 import ir.amirroid.workflowkt.context.PushContext
@@ -8,6 +9,8 @@ import ir.amirroid.workflowkt.context.ReleaseContext
 import ir.amirroid.workflowkt.context.ScheduleContext
 import ir.amirroid.workflowkt.context.WorkflowDispatchContext
 import ir.amirroid.workflowkt.core.CompositeActionContextFactory
+import ir.amirroid.workflowkt.models.PusherType
+import ir.amirroid.workflowkt.models.RefType
 import ir.amirroid.workflowkt.models.common.AccountType
 import ir.amirroid.workflowkt.utils.GithubEventNames
 import org.junit.jupiter.api.Test
@@ -111,6 +114,48 @@ class ContextMapperTest {
         assertEquals(context.release.assets.size, 1)
         assertEquals(context.release.assets[0].uploader.login, "amirroid")
         assertEquals(context.release.author.type, AccountType.User)
+        assertCommonRepository(context)
+    }
+
+
+    @Test
+    fun testPreReleaseContextMapper() {
+        val context = actionContextFactory.fromValues(
+            eventName = GithubEventNames.RELEASE,
+            events = readFile("sample_pre_release_action.json")
+        )
+        assertIs<ReleaseContext>(context)
+        assertEquals(context.release.assets.size, 2)
+        assertEquals(context.release.assets[0].uploader.login, "amirroid")
+        assertEquals(context.release.author.type, AccountType.User)
+        assertCommonRepository(context)
+    }
+
+    @Test
+    fun testCreateTagContextMapper() {
+        val context = actionContextFactory.fromValues(
+            eventName = GithubEventNames.CREATE,
+            events = readFile("sample_create_tag_action.json")
+        )
+        assertIs<CreateContext>(context)
+        assertEquals(context.pusherType, PusherType.USER)
+        assertEquals(context.refType, RefType.TAG)
+        assertEquals(context.ref, "tagtest")
+        assertEquals(context.masterBranch, "main")
+        assertCommonRepository(context)
+    }
+
+    @Test
+    fun testCreateBranchContextMapper() {
+        val context = actionContextFactory.fromValues(
+            eventName = GithubEventNames.CREATE,
+            events = readFile("sample_create_branch_action.json")
+        )
+        assertIs<CreateContext>(context)
+        assertEquals(context.pusherType, PusherType.USER)
+        assertEquals(context.refType, RefType.BRANCH)
+        assertEquals(context.ref, "create-test-branch")
+        assertEquals(context.masterBranch, "main")
         assertCommonRepository(context)
     }
 
