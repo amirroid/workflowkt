@@ -1,15 +1,25 @@
 package ir.amirroid.workflowkt.utils
 
-object JsonKeys {
+object GithubEventKeys {
     const val ISSUE = "issue"
     const val REPOSITORY = "repository"
     const val PULL_REQUEST = "pull_request"
     const val CHANGES = "changes"
     const val SCHEDULE = "schedule"
     const val WORKFLOW = "workflow"
+    const val REFERENCE = "ref"
+    const val INPUTS = "inputs"
     const val ACTION = "action"
     const val AFTER = "after"
     const val BEFORE = "before"
     const val NUMBER = "number"
     const val SENDER = "sender"
+    const val PUSHER = "pusher"
+    const val COMMITS = "commits"
+    const val HEAD_COMMIT = "head_commit"
+    const val COMPARE = "compare"
+    const val CREATED = "created"
+    const val DELETED = "deleted"
+    const val FORCED = "forced"
+    const val BASE_REF = "base_ref"
 }

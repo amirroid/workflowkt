@@ -2,19 +2,19 @@ package ir.amirroid.workflowkt.core.mapper
 
 import ir.amirroid.workflowkt.context.ScheduleContext
 import ir.amirroid.workflowkt.models.Repository
-import ir.amirroid.workflowkt.utils.EventNames
-import ir.amirroid.workflowkt.utils.JsonKeys
+import ir.amirroid.workflowkt.utils.GithubEventNames
+import ir.amirroid.workflowkt.utils.GithubEventKeys
 import ir.amirroid.workflowkt.utils.extensions.requiredObject
 import ir.amirroid.workflowkt.utils.extensions.requiredString
 import kotlinx.serialization.json.JsonObject
 
 class ScheduleContextMapper : ActionContextMapper<ScheduleContext> {
-    override val eventName: String = EventNames.SCHEDULE
+    override val eventName: String = GithubEventNames.SCHEDULE
 
     override fun map(values: JsonObject): ScheduleContext {
-        val schedule = values.requiredString(JsonKeys.SCHEDULE)
-        val workflow = values.requiredString(JsonKeys.WORKFLOW)
-        val repository = values.requiredObject<Repository>(JsonKeys.REPOSITORY)
+        val schedule = values.requiredString(GithubEventKeys.SCHEDULE)
+        val workflow = values.requiredString(GithubEventKeys.WORKFLOW)
+        val repository = values.requiredObject<Repository>(GithubEventKeys.REPOSITORY)
 
         return ScheduleContext(
             repository = repository,

@@ -1,10 +1,11 @@
 package ir.amirroid.workflowkt.core.mapper
 
 object DefaultActionContextMappers {
-    val all: List<ActionContextMapper<*>>
-        get() = listOf(
-            IssueContextMapper(),
-            ScheduleContextMapper(),
-            PullRequestActionMapper(),
-        )
+    val all: List<ActionContextMapper<*>> = listOf(
+        IssueContextMapper(),
+        ScheduleContextMapper(),
+        PullRequestActionMapper(),
+        WorkflowDispatchContextMapper(),
+        PushContextMapper()
+    )
 }

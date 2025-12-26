@@ -1,6 +1,7 @@
 package ir.amirroid.workflowkt.models
 
 import ir.amirroid.workflowkt.models.common.User
+import ir.amirroid.workflowkt.serializer.SerializedTimestamp
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -32,7 +33,7 @@ data class Repository(
     @SerialName("contributors_url")
     val contributorsUrl: String,
     @SerialName("created_at")
-    val createdAt: String,
+    val createdAt: SerializedTimestamp,
     @SerialName("default_branch")
     val defaultBranch: String,
     @SerialName("deployments_url")
@@ -113,7 +114,7 @@ data class Repository(
     @SerialName("pulls_url")
     val pullsUrl: String,
     @SerialName("pushed_at")
-    val pushedAt: String,
+    val pushedAt: SerializedTimestamp?,
     @SerialName("releases_url")
     val releasesUrl: String,
     val size: Int,
@@ -139,7 +140,7 @@ data class Repository(
     @SerialName("trees_url")
     val treesUrl: String,
     @SerialName("updated_at")
-    val updatedAt: String,
+    val updatedAt: SerializedTimestamp?,
     val url: String,
     val visibility: String,
     val watchers: Int,
