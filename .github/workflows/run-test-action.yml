@@ -9,6 +9,7 @@ on:
     branches:
       - main
       - develop
+  create:
 
 permissions:
   issues: write
@@ -79,3 +80,23 @@ jobs:
         run: |
           echo "MESSAGE=${{ steps.workflow.outputs.MESSAGE }}"
           echo "TIME=${{ steps.workflow.outputs.TIME }}"
+
+  create-workflow:
+    if: github.event_name == 'create'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - run: chmod +x gradlew
+      - run: ./gradlew :core:build :sample:build --no-daemon
+
+      - run: ./gradlew runWorkflowKt --key=notify_create --stacktrace
+        env:
+          EMAIL_API_URL: ${{ secrets.EMAIL_API_URL }}
+          EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}

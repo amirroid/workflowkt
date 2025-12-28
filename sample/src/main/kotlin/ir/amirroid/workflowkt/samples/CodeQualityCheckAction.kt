@@ -9,6 +9,7 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import kotlin.random.Random
 
 /**
@@ -112,7 +113,7 @@ class CodeQualityCheckAction : GithubAction<PullRequestContext> {
         val comment = formatCheckResults(results)
         val jsonBody = """{"body":${escapeJson(comment)}}"""
 
-        val requestBody = RequestBody.create(json, jsonBody)
+        val requestBody = jsonBody.toRequestBody(json)
 
         val request = Request.Builder()
             .url(url)

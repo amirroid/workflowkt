@@ -28,6 +28,10 @@ workflowkt {
         "validate_commits",
         "ir.amirroid.workflowkt.samples.ValidateCommitsAction"
     )
+    registerAction(
+        "notify_create",
+        "ir.amirroid.workflowkt.samples.NotifyOnCreateAction"
+    )
 }
 
 application {

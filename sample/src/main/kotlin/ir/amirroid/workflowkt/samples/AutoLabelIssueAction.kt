@@ -8,6 +8,7 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 
 /**
  * GitHub Action that automatically labels issues based on their content.
@@ -102,7 +103,7 @@ class AutoLabelIssueAction : GithubAction<IssueContext> {
             append("]}")
         }
 
-        val requestBody = RequestBody.create(json, jsonBody)
+        val requestBody = jsonBody.toRequestBody(json)
 
         val request = Request.Builder()
             .url(url)
