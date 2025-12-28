@@ -37,6 +37,9 @@ interface GithubCoreEnvironments : Environment {
     val eventPath: String?
         get() = get(GithubEnvironmentKeys.GITHUB_EVENT_PATH)
 
+    val output: String?
+        get() = get(GithubEnvironmentKeys.GITHUB_OUTPUT)
+
     val requireEventName: String
         get() = require(GithubEnvironmentKeys.GITHUB_EVENT_NAME)
 

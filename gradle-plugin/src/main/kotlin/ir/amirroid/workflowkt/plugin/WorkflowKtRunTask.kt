@@ -1,5 +1,6 @@
 package ir.amirroid.workflowkt.plugin
 
+import ir.amirroid.workflowkt.plugin.exception.WorkflowFailureException
 import ir.amirroid.workflowkt.plugin.utils.WorkflowKtClassNames
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
@@ -306,15 +307,71 @@ open class WorkflowKtRunTask @Inject constructor(
             val context = createActionContext(environment, classLoader)
             val runMethod = findRunMethod(githubAction, context, key)
 
-            runMethod.invoke(githubAction, context, environment)
+            val result = runMethod.invoke(githubAction, context, environment)
+            handleResult(result, environment, key)
 
-            logger.lifecycle("Successfully executed action: $key")
         } catch (e: InvocationTargetException) {
             val cause = e.targetException ?: e
             throw RuntimeException("Action '$key' threw an exception during execution", cause)
+        } catch (e: WorkflowFailureException) {
+            throw e
         } catch (e: Exception) {
             throw e
         }
+    }
+
+
+    /**
+     * Handles the result of executing a workflow action.
+     *
+     * - If the result is an ActionResult.Success, writes the output map to the
+     *   environment's output path.
+     * - If the result is an ActionResult.Failure, throws a WorkflowFailureException
+     *   with the corresponding reason.
+     *
+     * @param result The result object returned by the action.
+     * @param environment The environment object containing output path info.
+     * @param key Identifier of the action for logging.
+     */
+    private fun handleResult(
+        result: Any,
+        environment: Any,
+        key: String
+    ) {
+        if (result.javaClass.canonicalName == WorkflowKtClassNames.Results.SUCCESS) {
+            val output = extractSuccessOutput(result)
+
+            output?.takeIf { it.isNotEmpty() }?.let {
+                val outputPath = environment.javaClass.getMethod("getOutput")
+                    .invoke(environment) as? String
+                    ?: throw IllegalStateException("Output path not found in environment")
+
+                File(outputPath).appendText(it.entries.joinToString("\n") { (k, v) -> "$k=$v" } + "\n")
+            }
+
+            logger.lifecycle("Successfully executed action: $key")
+        } else {
+            val reason = result.javaClass.getDeclaredField("reason").apply { isAccessible = true }
+                .get(result)?.toString().takeIf { !it.isNullOrBlank() }
+                ?: "Unknown error occurred during action execution"
+
+            throw WorkflowFailureException(message = reason)
+        }
+    }
+
+    /**
+     * Extracts and converts the 'result' field from an ActionResult.Success object.
+     *
+     * @param successResult The Success object to extract the output from.
+     * @return A Map<String, String> representing the output, or null if empty.
+     */
+    private fun extractSuccessOutput(successResult: Any): Map<String, String>? {
+        val field = successResult.javaClass.getDeclaredField("result").apply { isAccessible = true }
+        val value = field.get(successResult) as? Map<*, *>
+        return value
+            ?.filterKeys { it is String }
+            ?.mapKeys { it.key as String }
+            ?.mapValues { it.value.toString() }
     }
 
     /**
@@ -507,7 +564,7 @@ open class WorkflowKtRunTask @Inject constructor(
     }
 
     /**
-     * Extracts the event name from an ActionContextMapper instance via reflection.
+     * Extracts the event name via reflection.
      */
     private fun Any.getEventName(): String {
         val eventNameMethod = this.javaClass.getMethod("getEventName")

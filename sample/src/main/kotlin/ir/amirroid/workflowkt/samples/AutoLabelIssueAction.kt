@@ -23,7 +23,7 @@ class AutoLabelIssueAction : GithubAction<IssueContext> {
     override fun run(context: IssueContext, environment: GithubEnvironment): ActionResult {
         if (context.action !in listOf("opened", "edited")) {
             println("Skipping: Action is '${context.action}', expected 'opened' or 'edited'")
-            return ActionResult.Success
+            return ActionResult.Success()
         }
 
         val issue = context.issue
@@ -68,7 +68,7 @@ class AutoLabelIssueAction : GithubAction<IssueContext> {
 
         if (labelsToAdd.isEmpty()) {
             println("No relevant labels found for issue #${issue.number}")
-            return ActionResult.Success
+            return ActionResult.Success()
         }
 
         println("Issue #${issue.number} by @${context.sender.login}")
@@ -81,7 +81,7 @@ class AutoLabelIssueAction : GithubAction<IssueContext> {
         return try {
             addLabelsToIssue(repository, issue.number, labelsToAdd.toList(), githubToken)
             println("✅ Successfully added labels to issue #${issue.number}")
-            ActionResult.Success
+            ActionResult.Success()
         } catch (e: Exception) {
             println("❌ Failed to add labels: ${e.message}")
             ActionResult.Failure(e.message ?: "Unknown error")

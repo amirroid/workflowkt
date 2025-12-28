@@ -25,7 +25,7 @@ class CodeQualityCheckAction : GithubAction<PullRequestContext> {
         // Only run on opened, synchronize (new commits), or reopened PRs
         if (context.action !in listOf("opened", "synchronize", "reopened")) {
             println("Skipping: Action is '${context.action}'")
-            return ActionResult.Success
+            return ActionResult.Success()
         }
 
         val pr = context.pullRequest
@@ -54,7 +54,7 @@ class CodeQualityCheckAction : GithubAction<PullRequestContext> {
         }
 
         return if (checkResults.allPassed) {
-            ActionResult.Success
+            ActionResult.Success()
         } else {
             ActionResult.Failure("Some quality checks failed")
         }

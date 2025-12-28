@@ -14,6 +14,7 @@ object GithubEnvironmentKeys {
     const val GITHUB_RUN_NUMBER = "GITHUB_RUN_NUMBER"
     const val GITHUB_WORKSPACE = "GITHUB_WORKSPACE"
     const val GITHUB_EVENT_PATH = "GITHUB_EVENT_PATH"
+    const val GITHUB_OUTPUT = "GITHUB_OUTPUT"
 
     // 2. Ref & source
     const val GITHUB_REF = "GITHUB_REF"

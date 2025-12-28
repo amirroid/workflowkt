@@ -11,6 +11,6 @@ class PrintHelloWorldGithubAction : GithubAction<IssueContext> {
         println(environment.toMap())
         println(context.sender.login)
 
-        return ActionResult.Success
+        return ActionResult.Success()
     }
 }

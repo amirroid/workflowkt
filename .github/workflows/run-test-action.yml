@@ -1,74 +1,81 @@
-#name: Issue & PR Test Workflow
-#
-#on:
-#  issues:
-#    types: [opened, edited]
-#  pull_request:
-#    types: [opened, synchronize, reopened]
-#  push:
-#    branches:
-#      - main
-#      - develop
-#
-#permissions:
-#  issues: write
-#  pull-requests: write
-#  contents: read
-#
-#jobs:
-#  issue-workflow:
-#    if: github.event_name == 'issues'
-#    runs-on: ubuntu-latest
-#    steps:
-#      - uses: actions/checkout@v3
-#
-#      - uses: actions/setup-java@v3
-#        with:
-#          distribution: temurin
-#          java-version: 17
-#
-#      - run: chmod +x gradlew
-#
-#      - run: ./gradlew :core:build :sample:build --no-daemon
-#
-#      - run: ./gradlew runWorkflowKt --key=auto_label --stacktrace
-#        env:
-#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-#
-#  pr-workflow:
-#    if: github.event_name == 'pull_request'
-#    runs-on: ubuntu-latest
-#    steps:
-#      - uses: actions/checkout@v3
-#
-#      - uses: actions/setup-java@v3
-#        with:
-#          distribution: temurin
-#          java-version: 17
-#
-#      - run: chmod +x gradlew
-#
-#      - run: ./gradlew :core:build :sample:build --no-daemon
-#
-#      - run: ./gradlew runWorkflowKt --key=code_quality --stacktrace
-#        env:
-#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-#
-#  push-workflow:
-#    if: github.event_name == 'push'
-#    runs-on: ubuntu-latest
-#    steps:
-#      - uses: actions/checkout@v3
-#
-#      - uses: actions/setup-java@v3
-#        with:
-#          distribution: temurin
-#          java-version: 17
-#
-#      - run: chmod +x gradlew
-#
-#      - run: ./gradlew :core:build :sample:build --no-daemon
-#
-#      - run: ./gradlew runWorkflowKt --key=validate_commits --stacktrace
-#        env:
-#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+name: Issue & PR Test Workflow
+
+on:
+  issues:
+    types: [ opened, edited ]
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+  push:
+    branches:
+      - main
+      - develop
+
+permissions:
+  issues: write
+  pull-requests: write
+  contents: read
+
+jobs:
+  issue-workflow:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - run: chmod +x gradlew
+
+      - run: ./gradlew :core:build :sample:build --no-daemon
+
+      - run: ./gradlew runWorkflowKt --key=auto_label --stacktrace
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  pr-workflow:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - run: chmod +x gradlew
+
+      - run: ./gradlew :core:build :sample:build --no-daemon
+
+      - run: ./gradlew runWorkflowKt --key=code_quality --stacktrace
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  push-workflow:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - run: chmod +x gradlew
+
+      - run: ./gradlew :core:build :sample:build --no-daemon
+
+      - name: Run workflow
+        id: workflow
+        run: ./gradlew runWorkflowKt --key=validate_commits --stacktrace
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Print workflow outputs
+        run: |
+          echo "MESSAGE=${{ steps.workflow.outputs.MESSAGE }}"
+          echo "TIME=${{ steps.workflow.outputs.TIME }}"
