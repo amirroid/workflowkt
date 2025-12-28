@@ -11,7 +11,7 @@ import ir.amirroid.workflowkt.utils.extensions.requiredObject
 import ir.amirroid.workflowkt.utils.extensions.requiredString
 import kotlinx.serialization.json.JsonObject
 
-class CreateContextMapper : ActionContextMapper<CreateContext> {
+internal class CreateContextMapper : ActionContextMapper<CreateContext> {
     override val eventName: String = GithubEventNames.CREATE
 
     override fun map(values: JsonObject): CreateContext {

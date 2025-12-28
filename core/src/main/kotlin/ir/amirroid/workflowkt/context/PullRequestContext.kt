@@ -9,7 +9,7 @@ data class PullRequestContext(
     val pullRequest: PullRequest,
     val sender: User,
     val action: String,
-    val after: String,
-    val before: String,
+    val after: String?,
+    val before: String?,
     val number: Int
 ) : ActionContext

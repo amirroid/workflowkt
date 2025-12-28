@@ -4,10 +4,6 @@ plugins {
     `java-gradle-plugin`
 }
 
-dependencies {
-    implementation(libs.workflowkt.core)
-}
-
 gradlePlugin {
     plugins {
         create("workflowkt") {

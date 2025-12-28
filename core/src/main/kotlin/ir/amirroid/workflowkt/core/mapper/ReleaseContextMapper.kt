@@ -10,7 +10,7 @@ import ir.amirroid.workflowkt.utils.extensions.requiredObject
 import ir.amirroid.workflowkt.utils.extensions.requiredString
 import kotlinx.serialization.json.JsonObject
 
-class ReleaseContextMapper : ActionContextMapper<ReleaseContext> {
+internal class ReleaseContextMapper : ActionContextMapper<ReleaseContext> {
     override val eventName: String = GithubEventNames.RELEASE
 
     override fun map(values: JsonObject): ReleaseContext {

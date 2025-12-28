@@ -12,7 +12,7 @@ import ir.amirroid.workflowkt.utils.extensions.requiredObject
 import ir.amirroid.workflowkt.utils.extensions.requiredString
 import kotlinx.serialization.json.JsonObject
 
-class IssueContextMapper : ActionContextMapper<IssueContext> {
+internal class IssueContextMapper : ActionContextMapper<IssueContext> {
     override val eventName: String = GithubEventNames.ISSUES
 
     override fun map(values: JsonObject): IssueContext {

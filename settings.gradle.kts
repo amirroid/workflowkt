@@ -21,6 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "workflowkt"
 
-include("sample")
 include("core")
+include("sample")
 includeBuild("gradle-plugin")

@@ -5,13 +5,28 @@ plugins {
 }
 
 dependencies {
-    implementation(libs.workflowkt.core)
+    implementation(project(":core"))
+
+
+    implementation(libs.okhttp)
 }
 
 workflowkt {
     registerAction(
         "print_helloworld",
         "ir.amirroid.workflowkt.samples.PrintHelloWorldGithubAction"
+    )
+    registerAction(
+        "auto_label",
+        "ir.amirroid.workflowkt.samples.AutoLabelIssueAction"
+    )
+    registerAction(
+        "code_quality",
+        "ir.amirroid.workflowkt.samples.CodeQualityCheckAction"
+    )
+    registerAction(
+        "validate_commits",
+        "ir.amirroid.workflowkt.samples.ValidateCommitsAction"
     )
 }
 

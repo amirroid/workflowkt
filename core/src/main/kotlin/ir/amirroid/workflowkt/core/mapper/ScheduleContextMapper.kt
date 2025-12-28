@@ -8,7 +8,7 @@ import ir.amirroid.workflowkt.utils.extensions.requiredObject
 import ir.amirroid.workflowkt.utils.extensions.requiredString
 import kotlinx.serialization.json.JsonObject
 
-class ScheduleContextMapper : ActionContextMapper<ScheduleContext> {
+internal class ScheduleContextMapper : ActionContextMapper<ScheduleContext> {
     override val eventName: String = GithubEventNames.SCHEDULE
 
     override fun map(values: JsonObject): ScheduleContext {

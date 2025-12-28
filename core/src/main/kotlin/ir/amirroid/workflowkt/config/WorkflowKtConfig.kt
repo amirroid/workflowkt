@@ -1,8 +1,8 @@
-package ir.amirroid.workflowkt.enviroment
+package ir.amirroid.workflowkt.config
 
 import kotlinx.serialization.json.Json
 
-object WorkflowKtEnvironment {
+internal object WorkflowKtConfig {
     val json: Json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true

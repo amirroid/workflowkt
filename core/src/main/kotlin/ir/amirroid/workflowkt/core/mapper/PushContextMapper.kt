@@ -15,7 +15,7 @@ import ir.amirroid.workflowkt.utils.extensions.requiredObject
 import ir.amirroid.workflowkt.utils.extensions.requiredString
 import kotlinx.serialization.json.JsonObject
 
-class PushContextMapper : ActionContextMapper<PushContext> {
+internal class PushContextMapper : ActionContextMapper<PushContext> {
     override val eventName: String = GithubEventNames.PUSH
 
     override fun map(values: JsonObject): PushContext {

@@ -1,5 +1,7 @@
 package ir.amirroid.workflowkt.plugin
 
+import java.io.File
+
 
 /**
  * Extension for configuring WorkflowKt actions.
@@ -21,6 +23,15 @@ open class WorkflowKtExtension {
      * All classes must extend GithubAction.
      */
     private val actions: MutableMap<String, String> = mutableMapOf()
+
+
+    /**
+     * File used to load a fake environment and event payload in test mode.
+     * Default: rootProject/workflowkt.properties
+     * Used only when test mode is enabled.
+     */
+    var testEnvironmentFile: File? = null
+
 
     /**
      * Registers a GithubAction implementation with a unique key.

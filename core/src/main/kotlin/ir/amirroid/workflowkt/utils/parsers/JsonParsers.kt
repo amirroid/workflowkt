@@ -1,15 +1,15 @@
 package ir.amirroid.workflowkt.utils.parsers
 
-import ir.amirroid.workflowkt.enviroment.WorkflowKtEnvironment
+import ir.amirroid.workflowkt.config.WorkflowKtConfig
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.decodeFromJsonElement
 
-inline fun <reified T> parseJsonElementNullable(element: JsonElement?): T? {
+internal inline fun <reified T> parseJsonElementNullable(element: JsonElement?): T? {
     return element?.let {
-        WorkflowKtEnvironment.json.decodeFromJsonElement<T>(it)
+        WorkflowKtConfig.json.decodeFromJsonElement<T>(it)
     }
 }
 
-inline fun <reified T> parseJsonElement(element: JsonElement): T {
-    return WorkflowKtEnvironment.json.decodeFromJsonElement<T>(element)
+internal inline fun <reified T> parseJsonElement(element: JsonElement): T {
+    return WorkflowKtConfig.json.decodeFromJsonElement<T>(element)
 }

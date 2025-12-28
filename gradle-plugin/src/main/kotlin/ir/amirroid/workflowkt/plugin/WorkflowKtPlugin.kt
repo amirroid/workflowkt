@@ -17,27 +17,50 @@ class WorkflowKtPlugin : Plugin<Project> {
 
         target.afterEvaluate {
             tasks.register<WorkflowKtRunTask>(TASK_NAME) {
-                dependsOn("classes")
-
-                actions.set(extension.getRegisteredActions())
-
-                val sourceSets = project.extensions.getByType<SourceSetContainer>()
-                val mainSourceSet = sourceSets.named(SourceSet.MAIN_SOURCE_SET_NAME).get()
-
-                runtimeClasspath.from(
-                    mainSourceSet.output,  // Includes both classes and resources
-                    mainSourceSet.runtimeClasspath
-                )
-
-                group = "WorkflowKt"
-                description = "Runs a GithubAction by key"
+                configureTask(project = this@afterEvaluate, extension = extension, testMode = false)
             }
+            tasks.register<WorkflowKtRunTask>(TEST_TASK_NAME) {
+                configureTask(project = this@afterEvaluate, extension = extension, testMode = true)
+            }
+        }
+    }
+
+    private fun WorkflowKtRunTask.configureTask(
+        project: Project,
+        extension: WorkflowKtExtension,
+        testMode: Boolean
+    ) {
+        dependsOn("classes")
+
+        actions.set(extension.getRegisteredActions())
+
+        val testEnvironmentPath = extension.testEnvironmentFile ?: runCatching {
+            project.rootProject.file(DEFAULT_TEST_PROPERTIES).takeIf { it.exists() }
+        }.getOrNull()
+        testWorkflowProperties.set(testEnvironmentPath)
+
+        testModeProperty.set(testMode)
+
+        val sourceSets = project.extensions.getByType<SourceSetContainer>()
+        val mainSourceSet = sourceSets.named(SourceSet.MAIN_SOURCE_SET_NAME).get()
+
+        runtimeClasspath.from(
+            mainSourceSet.output,  // Includes both classes and resources
+            mainSourceSet.runtimeClasspath
+        )
+
+        group = "WorkflowKt"
+        description = if (testMode) {
+            "Tests a GithubAction by key"
+        } else {
+            "Runs a GithubAction by key"
         }
     }
 
     companion object {
         const val EXTENSION_NAME = "workflowkt"
         const val TASK_NAME = "runWorkflowKt"
-        const val GITHUB_ACTION_CLASS = "ir.amirroid.workflowkt.GithubAction"
+        const val TEST_TASK_NAME = "testWorkflowKt"
+        const val DEFAULT_TEST_PROPERTIES = "workflowkt.properties"
     }
 }

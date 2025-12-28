@@ -1,22 +1,26 @@
 package ir.amirroid.workflowkt.plugin
 
-import ir.amirroid.workflowkt.GithubAction
-import ir.amirroid.workflowkt.context.ActionContext
-import ir.amirroid.workflowkt.core.CompositeActionContextFactory
+import ir.amirroid.workflowkt.plugin.utils.WorkflowKtClassNames
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.provider.MapProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Classpath
 import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.options.Option
 import org.gradle.kotlin.dsl.property
+import java.io.File
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Method
+import java.lang.reflect.ParameterizedType
 import java.net.URLClassLoader
+import java.util.Properties
 import javax.inject.Inject
 
 /**
@@ -49,13 +53,43 @@ open class WorkflowKtRunTask @Inject constructor(
     val actions: MapProperty<String, String> =
         objects.mapProperty(String::class.java, String::class.java)
 
+
     /**
-     * Factory responsible for creating action contexts for all registered actions.
+     * Enables test mode for the action.
      *
-     * Handles mapping input values to corresponding [ActionContext] instances,
-     * including composite actions that may combine multiple individual actions.
+     * When true, the action uses a local environment instead of GitHub-provided
+     * environment variables and loads the event payload from local files.
+     *
+     * Intended for local development and testing only.
+     *
+     * Defaults to false.
      */
-    private val compositeActionContextFactory = CompositeActionContextFactory()
+    @get:Input
+    val testModeProperty: Property<Boolean> = objects.property<Boolean>()
+
+    @get:Input
+    val testMode: Boolean
+        get() = testModeProperty.orElse(false).get()
+
+
+    /**
+     * Workflow properties file for test execution, treated as a Gradle input file.
+     */
+    @get:InputFile
+    @get:Optional
+    val testWorkflowProperties: RegularFileProperty = objects.fileProperty()
+
+    /**
+     * Optional test payload file.
+     *
+     * Specifies the file path to a local payload to use when test mode is enabled.
+     * If not provided, the action will try to use GITHUB_EVENT_PATH from the environment.
+     */
+    @get:Input
+    @get:Option(option = "payload", description = "Test payload file")
+    @Optional
+    val payload: Property<String> = objects.property<String>()
+
 
     @TaskAction
     fun run() {
@@ -97,12 +131,12 @@ open class WorkflowKtRunTask @Inject constructor(
             Thread.currentThread().contextClassLoader = classLoader
 
             val clazz = loadClass(classLoader, className)
-            validateClassIsGithubAction(clazz, className)
+            validateClassIsGithubAction(clazz, classLoader, className)
 
             val instance = createInstance(clazz, className)
             val githubAction = castToGithubAction(instance, className)
 
-            executeGithubAction(githubAction, key)
+            executeGithubAction(githubAction, classLoader, key)
 
         } catch (e: ClassNotFoundException) {
             throw RuntimeException(
@@ -153,8 +187,22 @@ open class WorkflowKtRunTask @Inject constructor(
      * @param className The class name (for error messages)
      * @throws IllegalArgumentException if the class doesn't extend GithubAction
      */
-    private fun validateClassIsGithubAction(clazz: Class<*>, className: String) {
-        if (!GithubAction::class.java.isAssignableFrom(clazz)) {
+    private fun validateClassIsGithubAction(
+        clazz: Class<*>,
+        classLoader: ClassLoader,
+        className: String
+    ) {
+        val githubActionClass = try {
+            classLoader.loadClass(WorkflowKtClassNames.Core.GITHUB_ACTION)
+        } catch (e: ClassNotFoundException) {
+            throw IllegalStateException(
+                "GithubAction class not found in classpath. " +
+                        "Ensure 'core' module is included in runtime dependencies.",
+                e
+            )
+        }
+
+        if (!githubActionClass.isAssignableFrom(clazz)) {
             throw IllegalArgumentException(
                 "Class '$className' must extend GithubAction. " +
                         "Found superclass: ${clazz.superclass?.name ?: "none"}"
@@ -247,14 +295,18 @@ open class WorkflowKtRunTask @Inject constructor(
      * @throws IllegalStateException if the action doesn't have a compatible run method
      * @throws RuntimeException if the action execution fails
      */
-    private fun executeGithubAction(githubAction: Any, key: String) {
+    private fun executeGithubAction(githubAction: Any, classLoader: ClassLoader, key: String) {
         logger.lifecycle("Executing action: $key")
 
         try {
-            val context = createFakeActionContext()
+            val environment = createEnvironment(githubAction, classLoader)
+
+            if (!shouldRunAction(githubAction, environment, classLoader, key)) return
+
+            val context = createActionContext(environment, classLoader)
             val runMethod = findRunMethod(githubAction, context, key)
 
-            runMethod.invoke(githubAction, context)
+            runMethod.invoke(githubAction, context, environment)
 
             logger.lifecycle("Successfully executed action: $key")
         } catch (e: InvocationTargetException) {
@@ -266,21 +318,202 @@ open class WorkflowKtRunTask @Inject constructor(
     }
 
     /**
-     * Creates the action context with test values.
+     * Checks if the action should run for the current event.
+     *
+     * @param githubAction The action instance
+     * @param environment The GitHub environment
+     * @param classLoader The classloader for reflection
+     * @param actionKey The action key for logging
+     * @return true if the action should run, false if it should be skipped
      */
-    private fun createFakeActionContext(): Any {
-        val values = mapOf(
-            "repository" to "amirroid/workflowkt",
-            "actor" to "amirreza",
-            "issueNumber" to 42,
-            "title" to "Sample issue",
-            "body" to "This is a test issue",
-            "labels" to listOf("bug", "urgent"),
-            "event_name" to "issues"
+    fun shouldRunAction(
+        githubAction: Any,
+        environment: Any,
+        classLoader: ClassLoader,
+        actionKey: String,
+    ): Boolean {
+        if (testMode) {
+            return true
+        }
+
+        val expectedEventName = getActionContextEventName(githubAction, classLoader)
+        val actualEventName = environment.getEventName()
+
+        if (expectedEventName != actualEventName) {
+            logger.lifecycle(
+                "Skipping action '$actionKey': Expected event '$expectedEventName' but got '$actualEventName'. " +
+                        "This action is not configured to run for this event type."
+            )
+            return false
+        }
+
+        return true
+    }
+
+    /**
+     * Creates an ActionContext from the given GitHub environment using reflection.
+     *
+     * Reads the event payload from the file specified in the environment
+     * and constructs the context using CompositeActionContextFactory.
+     *
+     * @param environment The GitHub environment (loaded via reflection) containing:
+     *                    - GITHUB_EVENT_PATH
+     *                    - GITHUB_EVENT_NAME
+     * @param classLoader The classloader containing core classes
+     * @return ActionContext instance (as Any due to reflection)
+     */
+    private fun createActionContext(environment: Any, classLoader: ClassLoader): Any {
+        val getEventPathMethod = environment.javaClass.getMethod("getRequireEventPath")
+        val eventFilePath = getEventPathMethod.invoke(environment) as String
+
+        val eventFile = File(eventFilePath)
+        require(eventFile.exists() && eventFile.isFile) {
+            "Event payload file does not exist or is not a file: $eventFilePath"
+        }
+
+        val getEventNameMethod = environment.javaClass.getMethod("getRequireEventName")
+        val eventName = getEventNameMethod.invoke(environment) as String
+
+        val eventFileContent = eventFile.readText()
+
+        val factoryClass = classLoader.loadClass(WorkflowKtClassNames.Context.FACTORY)
+        val factory = factoryClass.getDeclaredConstructor().newInstance()
+
+        val fromValuesMethod = factoryClass.getMethod(
+            "fromValues",
+            String::class.java,
+            String::class.java
         )
 
-        return compositeActionContextFactory.fromValues(values)
+        return fromValuesMethod.invoke(factory, eventName, eventFileContent)
+            ?: error("Failed to create ActionContext from factory")
     }
+
+
+    /**
+     * Creates the appropriate environment for the given GitHub action using reflection.
+     *
+     * If [testMode] is enabled, a fake environment is returned using local files.
+     * Otherwise, a real GitHub environment is returned.
+     *
+     * @param githubAction The action instance
+     * @param classLoader The classloader containing environment classes
+     * @return Environment instance (as Any due to reflection)
+     */
+    private fun createEnvironment(githubAction: Any, classLoader: ClassLoader): Any {
+        return if (testMode) {
+            createFakeEnvironment(githubAction, classLoader)
+        } else {
+            classLoader.loadClass(WorkflowKtClassNames.Environment.GITHUB_ACTION_ENV)
+                .getDeclaredConstructor()
+                .newInstance()
+        }
+    }
+
+    /**
+     * Creates a fake environment for testing purposes using reflection.
+     *
+     * Loads properties from [testWorkflowProperties] and ensures that
+     * GITHUB_EVENT_NAME is set based on the action's context event.
+     *
+     * Priority for GITHUB_EVENT_PATH:
+     *   1. Use the provided [payload] property if set.
+     *   2. Otherwise, use the value from the loaded properties.
+     *   3. If neither exists, throw an error.
+     *
+     * Additionally, verifies that the payload file actually exists and is a regular file.
+     *
+     * @param githubAction The action for which the context event name is determined
+     * @param classLoader The classloader containing environment classes
+     * @return FakeEnvironment instance (as Any due to reflection)
+     * @throws IllegalStateException if no payload file is provided or the file does not exist
+     */
+    private fun createFakeEnvironment(githubAction: Any, classLoader: ClassLoader): Any {
+        val workflowFile = testWorkflowProperties.asFile.orNull
+        if (workflowFile == null || !workflowFile.isFile) {
+            error("Test workflow properties file does not exist or is not a file: ${workflowFile?.absolutePath ?: "null"}")
+        }
+
+        val properties = workflowFile.inputStream().use { ins ->
+            Properties().apply { load(ins) }
+        }.entries.associate {
+            it.key.toString() to it.value.toString()
+        }.toMutableMap()
+
+        properties.putIfAbsent(
+            EVENT_NAME,
+            getActionContextEventName(githubAction, classLoader)
+        )
+
+        val payloadFilePath = payload.orNull ?: properties[EVENT_PATH]
+        val finalPayloadFilePath = payloadFilePath
+            ?: error("Test payload file must be provided either via 'payload' key or in $EVENT_PATH")
+
+        properties[EVENT_PATH] = finalPayloadFilePath
+
+        return classLoader.loadClass(WorkflowKtClassNames.Environment.FAKE_ENV)
+            .getDeclaredConstructor(Map::class.java)
+            .newInstance(properties)
+    }
+
+    /**
+     * Determines the event name for the given action by inspecting the type
+     * of its context parameter in the `run` method and matching it with the registered mappers.
+     *
+     * @param githubAction The action instance
+     * @param classLoader The classloader containing mapper classes
+     * @return The event name associated with the action's context type
+     * @throws IllegalStateException if no matching event name is found
+     */
+    private fun getActionContextEventName(githubAction: Any, classLoader: ClassLoader): String {
+        val runMethod = githubAction.javaClass.methods.first {
+            it.name == "run" && it.parameterCount == 2
+        }
+
+        val contextType = runMethod.parameterTypes[0]
+        val mappers = loadAllMappers(classLoader)
+
+        return mappers.firstNotNullOfOrNull { mapper ->
+            if (mapper.getContextType() == contextType) {
+                mapper.getEventName()
+            } else null
+        } ?: error("No eventName found for context: ${contextType.name}")
+    }
+
+    /**
+     * Loads all registered action context mappers from the core module via reflection.
+     *
+     * @param classLoader The classloader containing the mapper classes
+     * @return List of mapper instances
+     */
+    private fun loadAllMappers(classLoader: ClassLoader): List<Any> {
+        val mappersClass = classLoader.loadClass(WorkflowKtClassNames.Context.MAPPERS)
+        val allField = mappersClass.getDeclaredField("all").apply { isAccessible = true }
+
+        @Suppress("UNCHECKED_CAST")
+        return allField.get(null) as List<Any>
+    }
+
+    /**
+     * Extracts the context type from an ActionContextMapper instance via reflection.
+     *
+     * Inspects the generic interface to find the actual type parameter.
+     */
+    private fun Any.getContextType(): Class<*> {
+        val genericInterface = this::class.java.genericInterfaces
+            .first { it is ParameterizedType } as ParameterizedType
+
+        return genericInterface.actualTypeArguments[0] as Class<*>
+    }
+
+    /**
+     * Extracts the event name from an ActionContextMapper instance via reflection.
+     */
+    private fun Any.getEventName(): String {
+        val eventNameMethod = this.javaClass.getMethod("getEventName")
+        return eventNameMethod.invoke(this) as String
+    }
+
 
     /**
      * Finds the compatible run method for the given action.
@@ -294,10 +527,15 @@ open class WorkflowKtRunTask @Inject constructor(
     private fun findRunMethod(githubAction: Any, context: Any, key: String): Method {
         return githubAction.javaClass.methods.firstOrNull { method ->
             method.name == "run" &&
-                    method.parameterCount == 1 &&
+                    method.parameterCount == 2 &&
                     method.parameterTypes[0].canonicalName == context.javaClass.canonicalName
         } ?: throw IllegalStateException(
             "The action '$key' does not have a compatible run(context) method."
         )
+    }
+
+    companion object {
+        const val EVENT_NAME = "GITHUB_EVENT_NAME"
+        const val EVENT_PATH = "GITHUB_EVENT_PATH"
     }
 }

@@ -11,7 +11,7 @@ import ir.amirroid.workflowkt.utils.extensions.requiredObject
 import ir.amirroid.workflowkt.utils.extensions.requiredString
 import kotlinx.serialization.json.JsonObject
 
-class WorkflowDispatchContextMapper : ActionContextMapper<WorkflowDispatchContext> {
+internal class WorkflowDispatchContextMapper : ActionContextMapper<WorkflowDispatchContext> {
     override val eventName: String = GithubEventNames.WORKFLOW_DISPATCH
 
     override fun map(values: JsonObject): WorkflowDispatchContext {

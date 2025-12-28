@@ -36,7 +36,7 @@ data class Issue(
     @SerialName("labels_url")
     val labelsUrl: String,
     val locked: Boolean,
-    val milestone: Milestone,
+    val milestone: Milestone?,
     @SerialName("node_id")
     val nodeId: String,
     val number: Int,
