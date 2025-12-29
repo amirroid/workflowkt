@@ -3,7 +3,7 @@ package ir.amirroid.workflowkt.environment
 interface Environment {
     fun toMap(): Map<String, String>
 
-    fun get(key: String): String?
+    operator fun get(key: String): String?
     fun require(key: String): String
 
 

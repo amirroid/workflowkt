@@ -7,7 +7,7 @@ internal class GithubActionEnvironment : Environment, GithubEnvironment {
 
     override fun toMap(): Map<String, String> = env
 
-    override fun get(key: String): String? =
+    override operator fun get(key: String): String? =
         env[key]
 
     override fun require(key: String): String =

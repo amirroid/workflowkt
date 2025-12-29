@@ -8,7 +8,6 @@ import ir.amirroid.workflowkt.models.PullRequest
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import kotlin.random.Random
 
@@ -39,7 +38,7 @@ class CodeQualityCheckAction : GithubAction<PullRequestContext> {
         val checkResults = runQualityChecks(pr)
 
         // Post results as comment
-        val githubToken = environment.get("GITHUB_TOKEN")
+        val githubToken = environment["GITHUB_TOKEN"]
         val repository = environment.repository
 
         if (githubToken != null && repository != null) {

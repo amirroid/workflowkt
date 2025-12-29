@@ -33,13 +33,13 @@ class RunTestsAndNotifyWithEmail : GithubAction<WorkflowDispatchContext> {
 
         val html = buildEmailHtml(context, environment, testResult)
 
-        val apiUrl = environment.get("EMAIL_API_URL")
+        val apiUrl = environment["EMAIL_API_URL"]
             ?: return ActionResult.Failure("EMAIL_API_URL is not set")
 
-        val apiKey = environment.get("EMAIL_API_KEY")
+        val apiKey = environment["EMAIL_API_KEY"]
             ?: return ActionResult.Failure("EMAIL_API_KEY is not set")
 
-        val notifyEmail = environment.get("NOTIFY_EMAIL")
+        val notifyEmail = environment["NOTIFY_EMAIL"]
             ?: return ActionResult.Failure("NOTIFY_EMAIL is not set")
 
         try {

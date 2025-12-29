@@ -116,7 +116,7 @@ jobs:
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
 
   run-tests:
-    if: github.event_name == 'workflow_dispatch' && env.WORKFLOW_ENABLED != 'false'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
