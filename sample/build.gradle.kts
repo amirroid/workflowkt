@@ -32,6 +32,10 @@ workflowkt {
         "notify_create",
         "ir.amirroid.workflowkt.samples.NotifyOnCreateAction"
     )
+    registerAction(
+        "run_tests",
+        "ir.amirroid.workflowkt.samples.RunTestsAndNotifyWithEmail"
+    )
 }
 
 application {

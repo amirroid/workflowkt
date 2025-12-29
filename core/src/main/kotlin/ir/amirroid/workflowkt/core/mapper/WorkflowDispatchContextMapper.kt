@@ -18,7 +18,6 @@ internal class WorkflowDispatchContextMapper : ActionContextMapper<WorkflowDispa
         val repository = values.requiredObject<Repository>(GithubEventKeys.REPOSITORY)
         val sender = values.requiredObject<User>(GithubEventKeys.SENDER)
         val inputs = values.findObject<WorkflowDispatchInputs>(GithubEventKeys.INPUTS)
-        val workflow = values.requiredString(GithubEventKeys.WORKFLOW)
         val reference = values.requiredString(GithubEventKeys.REFERENCE)
 
         return WorkflowDispatchContext(
@@ -26,7 +25,6 @@ internal class WorkflowDispatchContextMapper : ActionContextMapper<WorkflowDispa
             ref = reference,
             sender = sender,
             repository = repository,
-            workflow = workflow
         )
     }
 }

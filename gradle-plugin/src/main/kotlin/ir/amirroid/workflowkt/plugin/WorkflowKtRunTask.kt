@@ -19,6 +19,7 @@ import org.gradle.kotlin.dsl.property
 import java.io.File
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Method
+import java.lang.reflect.Modifier
 import java.lang.reflect.ParameterizedType
 import java.net.URLClassLoader
 import java.util.Properties
@@ -523,11 +524,7 @@ open class WorkflowKtRunTask @Inject constructor(
      * @throws IllegalStateException if no matching event name is found
      */
     private fun getActionContextEventName(githubAction: Any, classLoader: ClassLoader): String {
-        val runMethod = githubAction.javaClass.methods.first {
-            it.name == "run" && it.parameterCount == 2
-        }
-
-        val contextType = runMethod.parameterTypes[0]
+        val contextType = githubAction.getContextType()
         val mappers = loadAllMappers(classLoader)
 
         return mappers.firstNotNullOfOrNull { mapper ->
@@ -552,15 +549,40 @@ open class WorkflowKtRunTask @Inject constructor(
     }
 
     /**
-     * Extracts the context type from an ActionContextMapper instance via reflection.
-     *
-     * Inspects the generic interface to find the actual type parameter.
+     * Extracts the context type from a GithubAction instance via reflection.
      */
     private fun Any.getContextType(): Class<*> {
-        val genericInterface = this::class.java.genericInterfaces
-            .first { it is ParameterizedType } as ParameterizedType
+        var currentClass: Class<*>? = this::class.java
 
-        return genericInterface.actualTypeArguments[0] as Class<*>
+        while (currentClass != null) {
+            val genericSuperclass = currentClass.genericSuperclass
+            if (genericSuperclass is ParameterizedType) {
+                val typeArg = genericSuperclass.actualTypeArguments.firstOrNull()
+                if (typeArg is Class<*> && typeArg.isConcreteType()) {
+                    return typeArg
+                }
+            }
+
+            for (genericInterface in currentClass.genericInterfaces) {
+                if (genericInterface is ParameterizedType) {
+                    val typeArg = genericInterface.actualTypeArguments.firstOrNull()
+                    if (typeArg is Class<*> && typeArg.isConcreteType()) {
+                        return typeArg
+                    }
+                }
+            }
+
+            currentClass = currentClass.superclass
+        }
+
+        throw IllegalStateException("Could not determine concrete context type for ${javaClass.name}")
+    }
+
+    /**
+     * Checks if a class is a concrete type (not an interface or abstract class).
+     */
+    private fun Class<*>.isConcreteType(): Boolean {
+        return !this.isInterface && !Modifier.isAbstract(this.modifiers)
     }
 
     /**

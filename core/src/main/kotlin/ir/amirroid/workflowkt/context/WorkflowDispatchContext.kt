@@ -7,7 +7,6 @@ data class WorkflowDispatchContext(
     val inputs: WorkflowDispatchInputs?,
     val ref: String,
     val sender: User,
-    val workflow: String,
     override val repository: Repository
 ) : ActionContext
 

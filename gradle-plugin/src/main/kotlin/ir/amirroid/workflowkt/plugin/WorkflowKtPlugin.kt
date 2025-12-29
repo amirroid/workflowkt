@@ -30,6 +30,7 @@ class WorkflowKtPlugin : Plugin<Project> {
         extension: WorkflowKtExtension,
         testMode: Boolean
     ) {
+        // First step: compile classes
         dependsOn("classes")
 
         actions.set(extension.getRegisteredActions())
