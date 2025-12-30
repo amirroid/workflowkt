@@ -36,10 +36,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Core module
-        run: ./gradlew :core:build -PVERSION_NAME=${{ env.VERSION_NAME }}
+        run: ./gradlew :core:build
 
       - name: Publish Core to Maven Central
-        run: ./gradlew :core:publishToSonatype closeAndReleaseSonatypeStagingRepository -PVERSION_NAME=${{ env.VERSION_NAME }}
+        run: ./gradlew :core:publishToSonatype closeAndReleaseSonatypeStagingRepository
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
           OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
@@ -87,11 +87,11 @@ jobs:
 
       - name: Build Gradle Plugin
         working-directory: gradle-plugin
-        run: ./gradlew build -PVERSION_NAME=${{ env.VERSION_NAME }}
+        run: ./gradlew build
 
       - name: Publish Gradle Plugin to Maven Central
         working-directory: gradle-plugin
-        run: ./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository -PVERSION_NAME=${{ env.VERSION_NAME }}
+        run: ./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
           OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
