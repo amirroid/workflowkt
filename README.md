@@ -22,6 +22,28 @@ Your CI logic becomes a first-class citizen of your codebase.
 
 ---
 
+## Installation
+
+Add WorkflowKt to your project using Gradle.
+
+### Gradle Plugin
+
+```kotlin
+plugins {
+    id("ir.amirroid.workflowkt") version "1.0.0"
+}
+```
+
+### Runtime Dependency
+
+```kotlin
+dependencies {
+    implementation("ir.amirroid.workflowkt:workflowkt:1.0.0")
+}
+```
+
+---
+
 ## Core Concept
 
 Each workflow is implemented as a Kotlin class that implements `GithubAction`.
@@ -50,13 +72,37 @@ class RunTestsAndNotifyWithEmail : GithubAction<WorkflowDispatchContext> {
         // Your workflow implementation here
         // You have full access to context and environment
 
-        return ActionResult.Success
+        return ActionResult.Success()
     }
 }
 ```
 
 * Returning `ActionResult.Success` marks the workflow as successful
 * Returning `ActionResult.Failure` causes the GitHub Action to fail
+
+---
+
+## Action Result
+
+Each workflow execution must return an `ActionResult`, which determines whether the GitHub Action succeeds or fails.
+
+```kotlin
+sealed interface ActionResult {
+    data class Success(val result: Map<String, String>? = null) : ActionResult
+    data class Failure(val reason: String? = null) : ActionResult
+}
+```
+
+### Success
+
+* Marks the action as successful
+* If `result` is provided, its values are exposed as **GitHub Actions outputs**
+* These outputs can be accessed in subsequent workflow steps
+
+### Failure
+
+* Marks the action as failed
+* If `reason` is provided, it will be shown as the error message in the GitHub Actions logs
 
 ---
 

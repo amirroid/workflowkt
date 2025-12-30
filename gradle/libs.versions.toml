@@ -1,8 +1,8 @@
 [versions]
 kotlin = "2.2.21"
-workflowkt = "0.1.0"
 kotlinx-serialization-json = "1.10.0-RC"
 okhttp = "5.3.0"
+nexus-publishing = "2.0.0"
 
 [libraries]
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
@@ -12,3 +12,4 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 workflowkt = { id = "ir.amirroid.workflowkt" }
+nexus-publishing = { id = "io.github.gradle-nexus.publish-plugin", version.ref = "nexus-publishing" }

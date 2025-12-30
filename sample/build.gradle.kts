@@ -7,7 +7,6 @@ plugins {
 dependencies {
     implementation(project(":core"))
 
-
     implementation(libs.okhttp)
 }
 
@@ -40,9 +39,4 @@ workflowkt {
 
 application {
     mainClass = "ir.amirroid.workflowkt.sample.AppKt"
-}
-
-tasks.named<Test>("test") {
-    // Use JUnit Platform for unit tests.
-    useJUnitPlatform()
 }
