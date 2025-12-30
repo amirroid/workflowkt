@@ -8,7 +8,7 @@ import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.named
 import org.gradle.kotlin.dsl.register
 
-class WorkflowKtPlugin : Plugin<Project> {
+internal class WorkflowKtPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         val extension = target.extensions.create(
             EXTENSION_NAME,

@@ -29,7 +29,7 @@ import javax.inject.Inject
  * Gradle task that dynamically loads and executes GithubAction implementations from the classpath.
  * This task is configuration-cache compatible.
  */
-open class WorkflowKtRunTask @Inject constructor(
+internal open class WorkflowKtRunTask @Inject constructor(
     objects: ObjectFactory
 ) : DefaultTask() {
 

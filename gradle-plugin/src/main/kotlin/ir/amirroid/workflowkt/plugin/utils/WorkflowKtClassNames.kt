@@ -1,6 +1,6 @@
 package ir.amirroid.workflowkt.plugin.utils
 
-object WorkflowKtClassNames {
+internal object WorkflowKtClassNames {
     object Core {
         const val GITHUB_ACTION = "ir.amirroid.workflowkt.GithubAction"
     }

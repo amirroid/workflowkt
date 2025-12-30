@@ -13,7 +13,7 @@ import kotlinx.serialization.json.long
 import kotlinx.serialization.json.longOrNull
 import java.time.Instant
 
-object TimestampSerializer : KSerializer<Instant> {
+internal object TimestampSerializer : KSerializer<Instant> {
 
     override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("Timestamp", PrimitiveKind.STRING)
@@ -44,4 +44,4 @@ object TimestampSerializer : KSerializer<Instant> {
     }
 }
 
-typealias SerializedTimestamp = @Serializable(with = TimestampSerializer::class) Instant
+internal typealias SerializedTimestamp = @Serializable(with = TimestampSerializer::class) Instant
