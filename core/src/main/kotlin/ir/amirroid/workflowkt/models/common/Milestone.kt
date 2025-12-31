@@ -11,7 +11,7 @@ data class Milestone(
     @SerialName("closed_issues")
     val closedIssues: Int,
     @SerialName("created_at")
-    val createdAt: String,
+    val createdAt: SerializedTimestamp,
     val creator: User,
     val description: String?,
     @SerialName("html_url")
@@ -29,6 +29,6 @@ data class Milestone(
     val state: String,
     val title: String,
     @SerialName("updated_at")
-    val updatedAt: String,
+    val updatedAt: SerializedTimestamp,
     val url: String
 )

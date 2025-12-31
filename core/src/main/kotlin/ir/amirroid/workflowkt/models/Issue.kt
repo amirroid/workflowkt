@@ -24,7 +24,7 @@ data class Issue(
     @SerialName("comments_url")
     val commentsUrl: String,
     @SerialName("created_at")
-    val createdAt: String,
+    val createdAt: SerializedTimestamp,
     @SerialName("events_url")
     val eventsUrl: String,
     @SerialName("html_url")
@@ -54,7 +54,7 @@ data class Issue(
     val timelineUrl: String,
     val title: String,
     @SerialName("updated_at")
-    val updatedAt: String,
+    val updatedAt: SerializedTimestamp,
     val url: String,
     val user: User
 ) {

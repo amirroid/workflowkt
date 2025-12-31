@@ -2,6 +2,7 @@ package ir.amirroid.workflowkt.models
 
 
 import ir.amirroid.workflowkt.models.common.User
+import ir.amirroid.workflowkt.serializer.SerializedTimestamp
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -13,7 +14,7 @@ data class Release(
     val author: User,
     val body: String,
     @SerialName("created_at")
-    val createdAt: String,
+    val createdAt: SerializedTimestamp,
     val draft: Boolean,
     @SerialName("html_url")
     val htmlUrl: String,
@@ -24,7 +25,7 @@ data class Release(
     val nodeId: String,
     val prerelease: Boolean,
     @SerialName("published_at")
-    val publishedAt: String,
+    val publishedAt: SerializedTimestamp,
     @SerialName("tag_name")
     val tagName: String,
     @SerialName("tarball_url")
@@ -32,7 +33,7 @@ data class Release(
     @SerialName("target_commitish")
     val targetCommitish: String,
     @SerialName("updated_at")
-    val updatedAt: String,
+    val updatedAt: SerializedTimestamp,
     @SerialName("upload_url")
     val uploadUrl: String,
     val url: String,
@@ -46,7 +47,7 @@ data class Release(
         @SerialName("content_type")
         val contentType: String,
         @SerialName("created_at")
-        val createdAt: String,
+        val createdAt: SerializedTimestamp,
         val digest: String,
         @SerialName("download_count")
         val downloadCount: Int,
@@ -58,7 +59,7 @@ data class Release(
         val size: Int,
         val state: String,
         @SerialName("updated_at")
-        val updatedAt: String,
+        val updatedAt: SerializedTimestamp,
         val uploader: User,
         val url: String
     )

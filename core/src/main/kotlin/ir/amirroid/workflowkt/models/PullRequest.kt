@@ -29,7 +29,7 @@ data class PullRequest(
     @SerialName("commits_url")
     val commitsUrl: String,
     @SerialName("created_at")
-    val createdAt: String,
+    val createdAt: SerializedTimestamp,
     val deletions: Int,
     @SerialName("diff_url")
     val diffUrl: String,
@@ -72,7 +72,7 @@ data class PullRequest(
     val statusesUrl: String,
     val title: String,
     @SerialName("updated_at")
-    val updatedAt: String,
+    val updatedAt: SerializedTimestamp,
     val url: String,
     val user: User
 ) {
