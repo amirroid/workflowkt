@@ -1,3 +1,5 @@
+import com.vanniktech.maven.publish.KotlinJvm
+
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlinx.serialization)
@@ -14,7 +16,7 @@ tasks.named<Test>("test") {
     useJUnitPlatform()
 }
 
-group = rootProject.group
+group = "ir.amirroid.workflowkt"
 version = rootProject.version
 
 
@@ -27,6 +29,8 @@ mavenPublishing {
         artifactId = "workflowkt-core",
         version = version.toString()
     )
+
+    configure(KotlinJvm())
 
     pom {
         name.set("WorkflowKt")

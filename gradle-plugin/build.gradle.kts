@@ -1,3 +1,6 @@
+import com.vanniktech.maven.publish.GradlePlugin
+import com.vanniktech.maven.publish.JavadocJar
+
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.maven.publish)
@@ -22,6 +25,8 @@ gradlePlugin {
 mavenPublishing {
     publishToMavenCentral()
     signAllPublications()
+
+    configure(GradlePlugin(JavadocJar.Javadoc(), true))
 
     pom {
         name.set("WorkflowKt")
