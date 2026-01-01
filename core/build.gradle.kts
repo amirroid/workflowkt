@@ -1,3 +1,6 @@
+import org.jreleaser.model.Active
+import org.jreleaser.model.Signing
+
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlinx.serialization)
@@ -63,6 +66,7 @@ publishing {
 
 jreleaser {
     project {
+        author("amirroid")
         name = "WorkflowKt"
         version = rootProject.version.toString()
         description = "A Kotlin DSL for creating GitHub Actions workflows"
@@ -71,14 +75,42 @@ jreleaser {
         links.vcsBrowser = "https://github.com/amirroid/workflowkt"
     }
 
+    release {
+        github {
+            skipTag = true
+            sign = true
+            branch = "main"
+            branchPush = "main"
+            overwrite = true
+        }
+    }
+
     signing {
-        active.set(org.jreleaser.model.Active.ALWAYS)
+        active = Active.ALWAYS
+        pgp {
+            armored = true
+            verify = true
+            mode = Signing.Mode.MEMORY
+
+            passphrase = System.getenv("JRELEASER_GPG_PASSPHRASE")
+            publicKey = System.getenv("JRELEASER_GPG_PUBLIC_KEY")
+            secretKey = System.getenv("JRELEASER_GPG_SECRET_KEY")
+        }
     }
 
     deploy {
         maven {
-            mavenCentral {
-                active.set(org.jreleaser.model.Active.ALWAYS)
+            mavenCentral.create("sonatype") {
+                active = Active.ALWAYS
+                url = "https://central.sonatype.com/api/v1/publisher"
+                stagingRepository(layout.buildDirectory.dir("staging-deploy").get().toString())
+                setAuthorization("Basic")
+                applyMavenCentralRules = false
+                sign = true
+                checksums = true
+                sourceJar = true
+                javadocJar = true
+                retryDelay = 60
             }
         }
     }
