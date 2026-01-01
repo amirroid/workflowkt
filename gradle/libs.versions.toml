@@ -3,6 +3,7 @@ kotlin = "2.2.21"
 kotlinx-serialization-json = "1.10.0-RC"
 okhttp = "5.3.0"
 maven-publish = "0.35.0"
+workflowkt = "0.0.1"
 
 [libraries]
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }

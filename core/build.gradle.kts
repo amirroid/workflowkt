@@ -16,8 +16,8 @@ tasks.named<Test>("test") {
     useJUnitPlatform()
 }
 
-group = "ir.amirroid.workflowkt"
-version = rootProject.version
+group = rootProject.group
+version = libs.versions.workflowkt.get()
 
 
 mavenPublishing {

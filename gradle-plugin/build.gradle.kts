@@ -8,8 +8,8 @@ plugins {
     `java-gradle-plugin`
 }
 
-group = rootProject.group
-version = rootProject.version
+group = "ir.amirroid.workflowkt"
+version = libs.versions.workflowkt.get()
 
 gradlePlugin {
     plugins {

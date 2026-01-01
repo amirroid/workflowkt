@@ -3,6 +3,4 @@ plugins {
     alias(libs.plugins.kotlinx.serialization) apply false
 }
 
-
-version = "0.0.1"
 group = "ir.amirroid"
