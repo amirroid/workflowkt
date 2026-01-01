@@ -1,8 +1,8 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.jreleaser)
     `maven-publish`
-    signing
 }
 
 dependencies {
@@ -33,7 +33,7 @@ publishing {
             pom {
                 name.set("WorkflowKt")
                 description.set("A Kotlin DSL for creating GitHub Actions workflows")
-                url.set("https://github.com/amirroid/WorkflowKt")
+                url.set("https://github.com/amirroid/workflowkt")
 
                 licenses {
                     license {
@@ -51,22 +51,35 @@ publishing {
                 }
 
                 scm {
-                    connection.set("scm:git:git://github.com/amirroid/WorkflowKt.git")
-                    developerConnection.set("scm:git:ssh://github.com:amirroid/WorkflowKt.git")
-                    url.set("https://github.com/amirroid/WorkflowKt")
+                    connection.set("scm:git:git://github.com/amirroid/workflowkt.git")
+                    developerConnection.set("scm:git:ssh://github.com:amirroid/workflowkt.git")
+                    url.set("https://github.com/amirroid/workflowkt")
                 }
             }
         }
     }
 }
 
-signing {
-    val signingKey = System.getenv("GPG_SIGNING_KEY")
-    val signingPassword = System.getenv("GPG_SIGNING_PASSWORD")
 
-    if (signingKey != null && signingPassword != null) {
-        useInMemoryPgpKeys(signingKey, signingPassword)
+jreleaser {
+    project {
+        name = "WorkflowKt"
+        version = version
+        description = "A Kotlin DSL for creating GitHub Actions workflows"
+        license = "MIT License"
+        links.homepage = "https://github.com/amirroid/workflowkt"
+        links.vcsBrowser = "https://github.com/amirroid/workflowkt"
     }
 
-    sign(publishing.publications["maven"])
+    signing {
+        active.set(org.jreleaser.model.Active.ALWAYS)
+    }
+
+    deploy {
+        maven {
+            mavenCentral {
+                active.set(org.jreleaser.model.Active.ALWAYS)
+            }
+        }
+    }
 }
