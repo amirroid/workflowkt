@@ -5,6 +5,7 @@ plugins {
     `java-gradle-plugin`
 }
 
+group = rootProject.group
 version = rootProject.version
 
 gradlePlugin {
