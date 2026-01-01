@@ -38,7 +38,7 @@ plugins {
 
 ```kotlin
 dependencies {
-    implementation("ir.amirroid:workflowkt:0.1.0")
+    implementation("ir.amirroid:workflowkt-core:0.1.0")
 }
 ```
 
