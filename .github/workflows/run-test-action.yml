@@ -11,6 +11,7 @@ on:
       - develop
   create:
   workflow_dispatch:
+  release:
 
 permissions:
   issues: write
@@ -19,7 +20,7 @@ permissions:
 
 jobs:
   issue-workflow:
-    if: github.event_name == 'issues' && env.WORKFLOW_ENABLED == 'true'
+    if: github.event_name == 'issues'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -41,7 +42,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   pr-workflow:
-    if: github.event_name == 'pull_request' && env.WORKFLOW_ENABLED == 'true'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -63,7 +64,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   push-workflow:
-    if: github.event_name == 'push' && env.WORKFLOW_ENABLED != 'false'
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -92,7 +93,7 @@ jobs:
 
 
   create-workflow:
-    if: github.event_name == 'create' && env.WORKFLOW_ENABLED != 'false'
+    if: github.event_name == 'create'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -110,6 +111,31 @@ jobs:
 
       - name: Run notify create workflow
         run: ./gradlew runWorkflowKt --key=notify_create --stacktrace --no-daemon
+        env:
+          EMAIL_API_URL: ${{ secrets.EMAIL_API_URL }}
+          EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+
+
+  release-workflow:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run notify create workflow
+        run: ./gradlew runWorkflowKt --key=notify_release --stacktrace --no-daemon
         env:
           EMAIL_API_URL: ${{ secrets.EMAIL_API_URL }}
           EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}

@@ -30,7 +30,7 @@ Add WorkflowKt to your project using Gradle.
 
 ```kotlin
 plugins {
-    id("ir.amirroid.workflowkt") version "1.0.0"
+    id("ir.amirroid.workflowkt") version "0.1.0"
 }
 ```
 
@@ -38,7 +38,7 @@ plugins {
 
 ```kotlin
 dependencies {
-    implementation("ir.amirroid.workflowkt:workflowkt:1.0.0")
+    implementation("ir.amirroid:workflowkt:0.1.0")
 }
 ```
 

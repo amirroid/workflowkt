@@ -32,6 +32,10 @@ workflowkt {
         "ir.amirroid.workflowkt.samples.NotifyOnCreateAction"
     )
     registerAction(
+        "notify_release",
+        "ir.amirroid.workflowkt.samples.NotifyOnReleaseAction"
+    )
+    registerAction(
         "run_tests",
         "ir.amirroid.workflowkt.samples.RunTestsAndNotifyWithEmail"
     )
