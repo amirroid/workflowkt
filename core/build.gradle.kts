@@ -75,16 +75,6 @@ jreleaser {
         links.vcsBrowser = "https://github.com/amirroid/workflowkt"
     }
 
-    release {
-        github {
-            skipTag = true
-            sign = true
-            branch = "main"
-            branchPush = "main"
-            overwrite = true
-        }
-    }
-
     signing {
         active = Active.ALWAYS
         pgp {
