@@ -61,7 +61,7 @@ publishing {
 jreleaser {
     project {
         name = "WorkflowKt"
-        version = version
+        version = rootProject.version.toString()
         description = "A Kotlin DSL for creating GitHub Actions workflows"
         license = "MIT License"
         links.homepage = "https://github.com/amirroid/workflowkt"
