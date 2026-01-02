@@ -4,42 +4,48 @@
 ![Kotlin](https://img.shields.io/badge/kotlin-jvm-blueviolet?style=flat-square)
 ![GitHub Actions](https://img.shields.io/badge/github-actions-black?style=flat-square)
 
-**WorkflowKt** is a Kotlin-based framework that allows you to run **GitHub Actions workflows as real Kotlin code** inside your project.
+**WorkflowKt** is a Kotlin-first framework for building and running **GitHub Actions workflows as executable Kotlin code** inside your project.
 
-Instead of writing complex YAML files and shell scripts, workflows are implemented as first-class Kotlin code with access to your application modules and JVM libraries.
+Instead of maintaining brittle YAML files and shell scripts, WorkflowKt lets you express CI logic using real Kotlin, with direct access to your application modules, shared utilities, and the entire JVM ecosystem. Workflows become type-safe, testable, and versioned alongside your code.
 
 ---
 
 ## Why WorkflowKt
 
-GitHub Actions workflows tend to become fragile and hard to maintain as they grow.
+GitHub Actions workflows often start simple but quickly grow into complex, hard-to-test YAML files that are disconnected from the actual application logic.
 
-WorkflowKt helps you:
+WorkflowKt is designed to close that gap by allowing you to:
 
-* Replace YAML and shell scripts with Kotlin
-* Reuse application and shared modules
-* Use any Kotlin or JVM library
-* Test workflows locally with real GitHub event payloads
+* Implement workflows as strongly typed Kotlin code
+* Share logic between CI and application modules
+* Use existing Kotlin and JVM libraries without workarounds
+* Run and debug workflows locally before pushing changes
 
-Your CI logic becomes part of your codebase.
+With WorkflowKt, CI is no longer configuration. It is part of your software.
 
 ---
 
 ## Installation
 
+WorkflowKt is distributed as a Gradle plugin and a runtime library.
+
 ### Gradle Plugin
+
+The plugin is responsible for discovering and registering workflow actions.
 
 ```kotlin
 plugins {
-    id("ir.amirroid.workflowkt") version "0.1.0"
+    id("ir.amirroid.workflowkt") version "0.0.1"
 }
 ```
 
 ### Runtime Dependency
 
+The runtime provides core abstractions such as `GithubAction`, `ActionContext`, and `ActionResult`.
+
 ```kotlin
 dependencies {
-    implementation("ir.amirroid:workflowkt-core:0.1.0")
+    implementation("ir.amirroid:workflowkt-core:0.0.1")
 }
 ```
 
@@ -49,13 +55,15 @@ dependencies {
 
 ### Core Concepts
 
-Each workflow is implemented as a Kotlin class that implements `GithubAction`.
+In WorkflowKt, every workflow is a Kotlin class that implements `GithubAction`.
 
-You define:
+A workflow defines:
 
-* The GitHub event via an `ActionContext`
-* The workflow logic as Kotlin code
-* The execution result using `ActionResult`
+* **When it runs** – by selecting an `ActionContext` that maps to a GitHub event
+* **What it does** – implemented as normal Kotlin code
+* **How it finishes** – communicated through an `ActionResult`
+
+This model keeps workflows explicit, readable, and type-safe.
 
 ---
 
@@ -68,13 +76,16 @@ class RunTestsAndNotifyWithEmail : GithubAction<WorkflowDispatchContext> {
         context: WorkflowDispatchContext,
         environment: GithubEnvironment
     ): ActionResult {
+        // Execute tests, publish reports, send notifications, etc.
         return ActionResult.Success()
     }
 }
 ```
 
-* `ActionResult.Success` marks the workflow as successful
-* `ActionResult.Failure` fails the GitHub Action
+The returned `ActionResult` controls the outcome of the GitHub Actions step:
+
+* `ActionResult.Success` completes the step successfully and allows the workflow to continue.
+* `ActionResult.Failure` fails the step and stops further workflow execution.
 
 ---
 
@@ -91,8 +102,10 @@ sealed interface ActionResult {
 
 ### Supported Action Contexts
 
+WorkflowKt provides typed representations of common GitHub event payloads:
+
 | Context                   | GitHub Event      |
-| ------------------------- | ----------------- |
+|---------------------------|-------------------|
 | `IssueContext`            | issues            |
 | `PullRequestContext`      | pull_request      |
 | `PushContext`             | push              |
@@ -101,46 +114,55 @@ sealed interface ActionResult {
 | `WorkflowDispatchContext` | workflow_dispatch |
 | `CreateContext`           | create            |
 
-Each context provides a typed view of the corresponding GitHub event payload.
+Each context provides typed access to the corresponding GitHub event payload.
 
 ---
 
 ### Registering an Action
 
+Actions must be registered using the Gradle plugin so they can be executed by GitHub Actions or locally.
+
 ```kotlin
 workflowkt {
     registerAction(
-        "run_tests",
-        "ir.amirroid.workflowkt.samples.RunTestsAndNotifyWithEmail"
+        key = "print_helloworld",
+        implementationClass = "ir.amirroid.workflowkt.samples.PrintHelloWorldGithubAction"
     )
 }
 ```
-* The **first parameter** (`"run_tests"`) is the **action key**. This is the identifier you use when running the workflow from Gradle or GitHub Actions.
-* The **second parameter** is the **fully qualified class name** of the `GithubAction` implementation that contains the workflow logic.
+
+* The **first parameter** is the action key used to reference the workflow.
+* The **second parameter** is the fully qualified class name of the `GithubAction` implementation.
 
 ---
 
 ### Running in GitHub Actions
 
+Once registered, an action can be executed by invoking the Gradle task:
+
 ```bash
 ./gradlew runWorkflowKt --key=run_tests
 ```
+
+This task is typically called from a minimal GitHub Actions YAML file.
 
 ---
 
 ## LocalTest
 
-WorkflowKt allows workflows to be executed locally without GitHub Actions.
+WorkflowKt supports executing workflows locally, without GitHub Actions, to simplify development and debugging.
 
 ### Environment Configuration
 
-Default environment file:
+Local execution relies on an environment properties file that mimics GitHub Actions variables.
+
+Default location:
 
 ```
 rootProject/workflowkt.properties
 ```
 
-Override it if needed:
+You can override this file in Gradle:
 
 ```kotlin
 workflowkt {
@@ -150,8 +172,8 @@ workflowkt {
 
 ### Required Environment Variables
 
-* `GITHUB_EVENT_PATH` – path to the GitHub event payload JSON
-* `GITHUB_EVENT_NAME` – optional, inferred automatically if omitted
+* `GITHUB_EVENT_PATH` – path to the JSON file containing the GitHub event payload
+* `GITHUB_EVENT_NAME` – optional; inferred automatically if not provided
 
 ---
 
@@ -161,13 +183,18 @@ workflowkt {
 ./gradlew testWorkflowKt --key=print_helloworld
 ```
 
+This makes it possible to validate workflow behavior before pushing commits or opening pull requests.
+
 ---
 
 ## Summary
 
-WorkflowKt enables you to write **maintainable, testable, and expressive** GitHub workflows using Kotlin instead of YAML and shell scripts.
+WorkflowKt turns GitHub Actions from configuration files into **real, testable Kotlin code**.
+
+It improves maintainability, enables local testing, and keeps CI logic close to the application it builds.
 
 ---
 
 ## License
-[MIT](LICENSE)
+
+Licensed under the [MIT License](LICENSE).
