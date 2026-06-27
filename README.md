@@ -35,7 +35,7 @@ The plugin is responsible for discovering and registering workflow actions.
 
 ```kotlin
 plugins {
-    id("ir.amirroid.workflowkt") version "0.0.1"
+    id("ir.amirroid.workflowkt") version "0.0.2"
 }
 ```
 
@@ -45,7 +45,7 @@ The runtime provides core abstractions such as `GithubAction`, `ActionContext`, 
 
 ```kotlin
 dependencies {
-    implementation("ir.amirroid:workflowkt-core:0.0.1")
+    implementation("ir.amirroid:workflowkt-core:0.0.2")
 }
 ```
 

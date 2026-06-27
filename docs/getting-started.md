@@ -10,7 +10,7 @@ Add the plugin to your `build.gradle.kts`:
 
 ```kotlin
 plugins {
-    id("ir.amirroid.workflowkt") version "0.0.1"
+    id("ir.amirroid.workflowkt") version "0.0.2"
 }
 ```
 
@@ -20,7 +20,7 @@ Add the core library as a dependency:
 
 ```kotlin
 dependencies {
-    implementation("ir.amirroid:workflowkt-core:0.0.1")
+    implementation("ir.amirroid:workflowkt-core:0.0.2")
 }
 ```
 
@@ -30,7 +30,7 @@ If you use a version catalog (`libs.versions.toml`), you can define:
 
 ```toml
 [versions]
-workflowkt = "0.0.1"
+workflowkt = "0.0.2"
 
 [libraries]
 workflowkt-core = { module = "ir.amirroid:workflowkt-core", version.ref = "workflowkt" }
@@ -62,7 +62,7 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":core"))  // or the Maven artifact
+    implementation(libs.workflowkt.core)
 }
 ```
 
