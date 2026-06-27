@@ -1,0 +1,2405 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Kotlin-first framework for building GitHub Actions workflows as executable Kotlin code">
+      
+      
+      
+        <link rel="canonical" href="https://amirroid.github.io/workflowkt/api/models/">
+      
+      
+        <link rel="prev" href="../environment/">
+      
+      
+        <link rel="next" href="../../guides/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Models - WorkflowKt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#models" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="WorkflowKt" class="md-header__button md-logo" aria-label="WorkflowKt" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            WorkflowKt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Models
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/amirroid/workflowkt" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    amirroid/workflowkt
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="WorkflowKt" class="md-nav__button md-logo" aria-label="WorkflowKt" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    WorkflowKt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/amirroid/workflowkt" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    amirroid/workflowkt
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GithubAction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../action-result/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ActionResult
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../action-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ActionContext
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Repository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: License
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Issue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-properties_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: Label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-reactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: Reactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pullrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PullRequest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PullRequest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-properties_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-head-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: Head / Base
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#headcommit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HeadCommit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-properties_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-asset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: Asset
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enums
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enums">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reftype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RefType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pushertype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PusherType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accounttype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AccountType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#userassociation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UserAssociation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/creating-an-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating an Action
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/registering-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registering Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/running-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/local-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/sample-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Repository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: License
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Issue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-properties_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: Label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-reactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: Reactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pullrequest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PullRequest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PullRequest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-properties_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-head-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: Head / Base
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#headcommit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HeadCommit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-properties_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-asset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested: Asset
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enums
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enums">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reftype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RefType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pushertype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PusherType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accounttype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AccountType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#userassociation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UserAssociation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="models">Models<a class="headerlink" href="#models" title="Permanent link">&para;</a></h1>
+<p>Data models for GitHub API payloads, all annotated with <code>@Serializable</code> for JSON deserialization.</p>
+<hr />
+<h2 id="repository">Repository<a class="headerlink" href="#repository" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/Repository.kt</code></p>
+<p>Represents a GitHub repository. Available on all <code>ActionContext</code> types.</p>
+<h3 id="key-properties">Key Properties<a class="headerlink" href="#key-properties" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>Int</code></td>
+<td>Repository ID</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>Repository name</td>
+</tr>
+<tr>
+<td><code>fullName</code></td>
+<td><code>String</code></td>
+<td>Owner/name (e.g., <code>"octocat/hello-world"</code>)</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td><code>User</code></td>
+<td>Repository owner</td>
+</tr>
+<tr>
+<td><code>defaultBranch</code></td>
+<td><code>String</code></td>
+<td>Default branch name</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td><code>Boolean</code></td>
+<td>Whether the repository is private</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>String?</code></td>
+<td>Repository description</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td><code>String?</code></td>
+<td>Primary language</td>
+</tr>
+<tr>
+<td><code>htmlUrl</code></td>
+<td><code>String</code></td>
+<td>Web URL</td>
+</tr>
+<tr>
+<td><code>cloneUrl</code></td>
+<td><code>String</code></td>
+<td>HTTPS clone URL</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td><code>Instant</code></td>
+<td>Creation timestamp</td>
+</tr>
+<tr>
+<td><code>pushedAt</code></td>
+<td><code>Instant?</code></td>
+<td>Last push timestamp</td>
+</tr>
+<tr>
+<td><code>stargazersCount</code></td>
+<td><code>Int</code></td>
+<td>Number of stars</td>
+</tr>
+<tr>
+<td><code>forksCount</code></td>
+<td><code>Int</code></td>
+<td>Number of forks</td>
+</tr>
+<tr>
+<td><code>openIssuesCount</code></td>
+<td><code>Int</code></td>
+<td>Number of open issues</td>
+</tr>
+<tr>
+<td><code>topics</code></td>
+<td><code>List&lt;String&gt;</code></td>
+<td>Repository topics</td>
+</tr>
+<tr>
+<td><code>license</code></td>
+<td><code>License?</code></td>
+<td>Repository license</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nested-license">Nested: License<a class="headerlink" href="#nested-license" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td><code>String</code></td>
+<td>License key (e.g., <code>"mit"</code>)</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>License name</td>
+</tr>
+<tr>
+<td><code>spdxId</code></td>
+<td><code>String?</code></td>
+<td>SPDX identifier</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="issue">Issue<a class="headerlink" href="#issue" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/Issue.kt</code></p>
+<p>Represents a GitHub issue.</p>
+<h3 id="key-properties_1">Key Properties<a class="headerlink" href="#key-properties_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>Long</code></td>
+<td>Issue ID</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>Int</code></td>
+<td>Issue number</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>String</code></td>
+<td>Issue title</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>String?</code></td>
+<td>Issue body text</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>String</code></td>
+<td><code>"open"</code> or <code>"closed"</code></td>
+</tr>
+<tr>
+<td><code>stateReason</code></td>
+<td><code>String?</code></td>
+<td>Why the issue was closed</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td><code>User</code></td>
+<td>Issue author</td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>List&lt;Label&gt;</code></td>
+<td>Applied labels</td>
+</tr>
+<tr>
+<td><code>assignee</code></td>
+<td><code>Assignee?</code></td>
+<td>Single assignee</td>
+</tr>
+<tr>
+<td><code>assignees</code></td>
+<td><code>List&lt;Assignee&gt;</code></td>
+<td>All assignees</td>
+</tr>
+<tr>
+<td><code>milestone</code></td>
+<td><code>Milestone?</code></td>
+<td>Associated milestone</td>
+</tr>
+<tr>
+<td><code>comments</code></td>
+<td><code>Int</code></td>
+<td>Number of comments</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td><code>Instant</code></td>
+<td>Creation timestamp</td>
+</tr>
+<tr>
+<td><code>updatedAt</code></td>
+<td><code>Instant</code></td>
+<td>Last update timestamp</td>
+</tr>
+<tr>
+<td><code>closedAt</code></td>
+<td><code>Instant?</code></td>
+<td>Closure timestamp</td>
+</tr>
+<tr>
+<td><code>reactions</code></td>
+<td><code>Reactions</code></td>
+<td>Reaction counts</td>
+</tr>
+<tr>
+<td><code>authorAssociation</code></td>
+<td><code>UserAssociation</code></td>
+<td>Author's relationship to the repo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nested-label">Nested: Label<a class="headerlink" href="#nested-label" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>Long</code></td>
+<td>Label ID</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>Label name</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>String</code></td>
+<td>Label color (hex without <code>#</code>)</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>String</code></td>
+<td>Label description</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td><code>Boolean</code></td>
+<td>Whether it's a default label</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nested-reactions">Nested: Reactions<a class="headerlink" href="#nested-reactions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>totalCount</code></td>
+<td><code>Int</code></td>
+<td>Total reaction count</td>
+</tr>
+<tr>
+<td><code>p1</code></td>
+<td><code>Int</code></td>
+<td>👍 count</td>
+</tr>
+<tr>
+<td><code>m1</code></td>
+<td><code>Int</code></td>
+<td>👎 count</td>
+</tr>
+<tr>
+<td><code>laugh</code></td>
+<td><code>Int</code></td>
+<td>😄 count</td>
+</tr>
+<tr>
+<td><code>confused</code></td>
+<td><code>Int</code></td>
+<td>😕 count</td>
+</tr>
+<tr>
+<td><code>heart</code></td>
+<td><code>Int</code></td>
+<td>❤️ count</td>
+</tr>
+<tr>
+<td><code>hooray</code></td>
+<td><code>Int</code></td>
+<td>🎉 count</td>
+</tr>
+<tr>
+<td><code>rocket</code></td>
+<td><code>Int</code></td>
+<td>🚀 count</td>
+</tr>
+<tr>
+<td><code>eyes</code></td>
+<td><code>Int</code></td>
+<td>👀 count</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="pullrequest">PullRequest<a class="headerlink" href="#pullrequest" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/PullRequest.kt</code></p>
+<p>Represents a GitHub pull request.</p>
+<h3 id="key-properties_2">Key Properties<a class="headerlink" href="#key-properties_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>Long</code></td>
+<td>PR ID</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>Int</code></td>
+<td>PR number</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>String</code></td>
+<td>PR title</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>String?</code></td>
+<td>PR description</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>String</code></td>
+<td><code>"open"</code> or <code>"closed"</code></td>
+</tr>
+<tr>
+<td><code>draft</code></td>
+<td><code>Boolean</code></td>
+<td>Whether it's a draft</td>
+</tr>
+<tr>
+<td><code>merged</code></td>
+<td><code>Boolean</code></td>
+<td>Whether it was merged</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td><code>User</code></td>
+<td>PR author</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td><code>Head</code></td>
+<td>Head branch info</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td><code>Base</code></td>
+<td>Base branch info</td>
+</tr>
+<tr>
+<td><code>additions</code></td>
+<td><code>Int</code></td>
+<td>Lines added</td>
+</tr>
+<tr>
+<td><code>deletions</code></td>
+<td><code>Int</code></td>
+<td>Lines deleted</td>
+</tr>
+<tr>
+<td><code>changedFiles</code></td>
+<td><code>Int</code></td>
+<td>Number of changed files</td>
+</tr>
+<tr>
+<td><code>commits</code></td>
+<td><code>Int</code></td>
+<td>Number of commits</td>
+</tr>
+<tr>
+<td><code>comments</code></td>
+<td><code>Int</code></td>
+<td>Number of comments</td>
+</tr>
+<tr>
+<td><code>reviewComments</code></td>
+<td><code>Int</code></td>
+<td>Number of review comments</td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>List&lt;Label&gt;</code></td>
+<td>Applied labels</td>
+</tr>
+<tr>
+<td><code>requestedReviewers</code></td>
+<td><code>List&lt;User&gt;</code></td>
+<td>Requested reviewers</td>
+</tr>
+<tr>
+<td><code>milestone</code></td>
+<td><code>Milestone?</code></td>
+<td>Associated milestone</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nested-head-base">Nested: Head / Base<a class="headerlink" href="#nested-head-base" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ref</code></td>
+<td><code>String</code></td>
+<td>Branch name</td>
+</tr>
+<tr>
+<td><code>sha</code></td>
+<td><code>String</code></td>
+<td>Commit SHA</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>String</code></td>
+<td>Label (e.g., <code>"user:branch"</code>)</td>
+</tr>
+<tr>
+<td><code>repo</code></td>
+<td><code>Repository</code></td>
+<td>The repository</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td><code>User</code></td>
+<td>Branch owner</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="commit">Commit<a class="headerlink" href="#commit" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/Commit.kt</code></p>
+<p>Represents a commit in a push event.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>String</code></td>
+<td>Commit SHA</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>String</code></td>
+<td>Commit message</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td><code>Instant</code></td>
+<td>Commit timestamp</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td><code>Actor</code></td>
+<td>Commit author</td>
+</tr>
+<tr>
+<td><code>committer</code></td>
+<td><code>Actor</code></td>
+<td>Commit committer</td>
+</tr>
+<tr>
+<td><code>distinct</code></td>
+<td><code>Boolean</code></td>
+<td>Whether this is a distinct commit</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td><code>String</code></td>
+<td>Commit URL</td>
+</tr>
+<tr>
+<td><code>treeId</code></td>
+<td><code>String</code></td>
+<td>Tree SHA</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="headcommit">HeadCommit<a class="headerlink" href="#headcommit" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/HeadCommit.kt</code></p>
+<p>Same structure as <code>Commit</code>. Represents the head commit of a push event.</p>
+<hr />
+<h2 id="release">Release<a class="headerlink" href="#release" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/Release.kt</code></p>
+<p>Represents a GitHub release.</p>
+<h3 id="key-properties_3">Key Properties<a class="headerlink" href="#key-properties_3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>Int</code></td>
+<td>Release ID</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>Release name</td>
+</tr>
+<tr>
+<td><code>tagName</code></td>
+<td><code>String</code></td>
+<td>Tag name</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>String</code></td>
+<td>Release notes</td>
+</tr>
+<tr>
+<td><code>draft</code></td>
+<td><code>Boolean</code></td>
+<td>Whether it's a draft</td>
+</tr>
+<tr>
+<td><code>prerelease</code></td>
+<td><code>Boolean</code></td>
+<td>Whether it's a pre-release</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td><code>User</code></td>
+<td>Release author</td>
+</tr>
+<tr>
+<td><code>targetCommitish</code></td>
+<td><code>String</code></td>
+<td>Target branch/commit</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td><code>Instant</code></td>
+<td>Creation timestamp</td>
+</tr>
+<tr>
+<td><code>publishedAt</code></td>
+<td><code>Instant</code></td>
+<td>Publication timestamp</td>
+</tr>
+<tr>
+<td><code>assets</code></td>
+<td><code>List&lt;Asset&gt;</code></td>
+<td>Release assets</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nested-asset">Nested: Asset<a class="headerlink" href="#nested-asset" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>Int</code></td>
+<td>Asset ID</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>File name</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>Int</code></td>
+<td>File size in bytes</td>
+</tr>
+<tr>
+<td><code>downloadCount</code></td>
+<td><code>Int</code></td>
+<td>Download count</td>
+</tr>
+<tr>
+<td><code>contentType</code></td>
+<td><code>String</code></td>
+<td>MIME type</td>
+</tr>
+<tr>
+<td><code>browserDownloadUrl</code></td>
+<td><code>String</code></td>
+<td>Download URL</td>
+</tr>
+<tr>
+<td><code>uploader</code></td>
+<td><code>User</code></td>
+<td>Who uploaded the asset</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="common-types">Common Types<a class="headerlink" href="#common-types" title="Permanent link">&para;</a></h2>
+<h3 id="user">User<a class="headerlink" href="#user" title="Permanent link">&para;</a></h3>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/common/User.kt</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>Int</code></td>
+<td>User ID</td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td><code>String</code></td>
+<td>Username</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>AccountType</code></td>
+<td><code>User</code>, <code>Organization</code>, or <code>Bot</code></td>
+</tr>
+<tr>
+<td><code>siteAdmin</code></td>
+<td><code>Boolean</code></td>
+<td>Whether the user is a site admin</td>
+</tr>
+<tr>
+<td><code>avatarUrl</code></td>
+<td><code>String</code></td>
+<td>Avatar image URL</td>
+</tr>
+<tr>
+<td><code>htmlUrl</code></td>
+<td><code>String</code></td>
+<td>Profile URL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="actor">Actor<a class="headerlink" href="#actor" title="Permanent link">&para;</a></h3>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/common/Actor.kt</code></p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>Display name</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td><code>String</code></td>
+<td>Email address</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td><code>String?</code></td>
+<td>GitHub username (nullable)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="enums">Enums<a class="headerlink" href="#enums" title="Permanent link">&para;</a></h3>
+<h4 id="reftype">RefType<a class="headerlink" href="#reftype" title="Permanent link">&para;</a></h4>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/RefType.kt</code></p>
+<p><code>BRANCH</code> or <code>TAG</code></p>
+<h4 id="pushertype">PusherType<a class="headerlink" href="#pushertype" title="Permanent link">&para;</a></h4>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/PusherType.kt</code></p>
+<p><code>USER</code> or <code>DEPLOY_KEY</code></p>
+<h4 id="accounttype">AccountType<a class="headerlink" href="#accounttype" title="Permanent link">&para;</a></h4>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/common/AccountType.kt</code></p>
+<p><code>User</code>, <code>Organization</code>, or <code>Bot</code></p>
+<h4 id="userassociation">UserAssociation<a class="headerlink" href="#userassociation" title="Permanent link">&para;</a></h4>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/common/UserAssociation.kt</code></p>
+<p><code>OWNER</code>, <code>MEMBER</code>, <code>COLLABORATOR</code>, <code>CONTRIBUTOR</code>, <code>FIRST_TIME_CONTRIBUTOR</code>, <code>FIRST_TIMER</code>, <code>NONE</code>, <code>UNKNOWN</code></p>
+<hr />
+<h2 id="change">Change<a class="headerlink" href="#change" title="Permanent link">&para;</a></h2>
+<p><strong>Source:</strong> <code>core/src/main/kotlin/ir/amirroid/workflowkt/models/Change.kt</code></p>
+<p>Represents a field change in an issue edit event.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Change</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">from</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">typealias</span><span class="w"> </span><span class="n">Changes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">Change</span><span class="o">&gt;</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
