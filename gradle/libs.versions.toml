@@ -1,8 +1,8 @@
 [versions]
-kotlin = "2.2.21"
-kotlinx-serialization-json = "1.10.0-RC"
-okhttp = "5.3.0"
-maven-publish = "0.35.0"
+kotlin = "2.4.0"
+kotlinx-serialization-json = "1.11.0"
+okhttp = "5.4.0"
+maven-publish = "0.37.0"
 workflowkt = "0.0.1"
 
 [libraries]

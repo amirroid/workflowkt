@@ -1,11 +1,19 @@
 import com.vanniktech.maven.publish.GradlePlugin
 import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.maven.publish)
     `kotlin-dsl`
     `java-gradle-plugin`
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
+    compilerOptions {
+        apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2)
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2)
+    }
 }
 
 group = "ir.amirroid.workflowkt"
@@ -26,7 +34,7 @@ mavenPublishing {
     publishToMavenCentral()
     signAllPublications()
 
-    configure(GradlePlugin(JavadocJar.Javadoc(), true))
+    configure(GradlePlugin(JavadocJar.Javadoc(), SourcesJar.Sources()))
 
     pom {
         name.set("WorkflowKt")
