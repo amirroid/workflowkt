@@ -3,3 +3,9 @@
 
 # Ignore Gradle build output directory
 build
+
+# Ignore MkDocs build output
+site/
+
+# macOS
+.DS_Store
