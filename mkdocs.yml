@@ -1,0 +1,68 @@
+site_name: WorkflowKt
+site_description: A Kotlin-first framework for building GitHub Actions workflows as executable Kotlin code
+site_url: https://amirroid.github.io/workflowkt
+repo_url: https://github.com/amirroid/workflowkt
+repo_name: amirroid/workflowkt
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Architecture: architecture.md
+  - API Reference:
+      - api/index.md
+      - GithubAction: api/github-action.md
+      - ActionResult: api/action-result.md
+      - ActionContext: api/action-context.md
+      - Environment: api/environment.md
+      - Models: api/models.md
+  - Guides:
+      - guides/index.md
+      - Creating an Action: guides/creating-an-action.md
+      - Registering Actions: guides/registering-actions.md
+      - Running Workflows: guides/running-workflows.md
+      - Local Testing: guides/local-testing.md
+      - Sample Actions: guides/sample-actions.md
+
